@@ -12,6 +12,8 @@ InkLab straightens and enhances scanned handwriting, extracts ink, then measures
 
 ## Run locally
 
+On macOS with Python 3.13, double-click **Start InkLab.command** in the project folder or follow the terminal instructions below. Keep the terminal open during the demo.
+
 Use Python 3.11–3.13. Python 3.13 was tested on Apple Silicon. Install dependencies while online, then run the demo offline.
 
 ```sh
