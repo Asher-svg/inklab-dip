@@ -1,0 +1,111 @@
+{
+  "stats": {
+    "rotation": -5.25,
+    "components": 61,
+    "lines": 8,
+    "settings": {
+      "denoise": "median",
+      "kernel": 3,
+      "illumination": true,
+      "clip": 1.5,
+      "deskew": "projection",
+      "threshold": "local",
+      "window": 41,
+      "offset": 22,
+      "cutoff": 150,
+      "opening": 1,
+      "join": 45,
+      "min_area": 14
+    },
+    "width": 720,
+    "height": 920,
+    "brightness": 171.0,
+    "sharpness": 902.2,
+    "ink_pct": 5.39,
+    "ms": 95.89
+  },
+  "metrics": {
+    "mse": 71.8234,
+    "psnr": 29.56814,
+    "ssim": 0.9174,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "ink_f1": 0.85598,
+    "angle_error": 0.26
+  },
+  "regions": [
+    {
+      "x": 64,
+      "y": 51,
+      "width": 490,
+      "height": 63,
+      "area": 4814,
+      "density": 0.1559,
+      "components": 7
+    },
+    {
+      "x": 64,
+      "y": 150,
+      "width": 490,
+      "height": 61,
+      "area": 4060,
+      "density": 0.1358,
+      "components": 7
+    },
+    {
+      "x": 70,
+      "y": 263,
+      "width": 543,
+      "height": 50,
+      "area": 4124,
+      "density": 0.1519,
+      "components": 12
+    },
+    {
+      "x": 57,
+      "y": 361,
+      "width": 529,
+      "height": 60,
+      "area": 4470,
+      "density": 0.1408,
+      "components": 8
+    },
+    {
+      "x": 57,
+      "y": 481,
+      "width": 530,
+      "height": 52,
+      "area": 4629,
+      "density": 0.168,
+      "components": 7
+    },
+    {
+      "x": 57,
+      "y": 580,
+      "width": 527,
+      "height": 57,
+      "area": 4595,
+      "density": 0.153,
+      "components": 9
+    },
+    {
+      "x": 70,
+      "y": 687,
+      "width": 538,
+      "height": 61,
+      "area": 4365,
+      "density": 0.133,
+      "components": 5
+    },
+    {
+      "x": 94,
+      "y": 787,
+      "width": 533,
+      "height": 65,
+      "area": 4675,
+      "density": 0.1349,
+      "components": 6
+    }
+  ]
+}

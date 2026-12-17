@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>InkLab · Handwriting analysis</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="/static/ink.svg" type="image/svg+xml">
+  <script defer src="/static/lab.js"></script>
+</head>
+<body>
+<header>
+  <div class="top wrap">
+    <a class="brand" href="/"><img src="/static/ink.svg" alt="" width="35" height="35">InkLab</a>
+    <nav><button id="labtab" class="active">Workspace</button><button id="benchtab">Benchmarks</button></nav>
+    <button class="quiet" id="help"><i data-icon="help"></i> Lab guide</button>
+  </div>
+</header>
+<main class="wrap">
+<div role="alert" id="error" hidden></div>
+<section id="lab">
+  <div class="toolbar">
+    <div class="group source"><i data-icon="book"></i><select id="sample" aria-label="Choose a sample">
+      {% for s in samples %}<option value="{{s.id}}" {% if s.id=='S03-shadow' %}selected{% endif %}>Sheet {{s.layout[1:]}} · {{ {'shadow':'Uneven lighting','noise':'Speckle noise','blur':'Motion blur','faint':'Faint ink'}[s.condition] }} ({{s.split}})</option>{% endfor %}
+    </select></div>
+    <select aria-label="PDF page" id="page" hidden></select>
+    <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" id="file" hidden>
+    <button class="outline" id="upload"><i data-icon="upload"></i> Open file</button>
+    <span id="status" role="status">Processing…</span>
+    <button class="primary" id="export" disabled><i data-icon="download"></i> Export</button>
+  </div>
+  <div class="workspace">
+    <div class="center">
+      <div class="sheets">
+        <article>
+          <div class="row"><h2>Original</h2><small id="resolution"></small><button class="square" aria-label="Enlarge original" data-zoom="input"><i data-icon="expand"></i></button></div>
+          <div class="board"><img id="before" alt="Original sheet"></div>
+        </article>
+        <article>
+          <div class="row"><h2 id="outputTitle">Line regions</h2><small class="chip" id="count"></small><button class="square" data-zoom="output" aria-label="Enlarge selected stage"><i data-icon="expand"></i></button></div>
+          <div class="board"><img id="after" alt="Processed sheet"></div>
+        </article>
+      </div>
+      <div class="panel stagebar">
+        <div class="stagehead"><h2>Processing stages</h2><span id="step"></span></div>
+        <div id="stages"></div><p id="explanation"></p>
+      </div>
+      <div class="panel">
+        <div id="metrics"></div>
+        <div id="reference"></div>
+        <details id="features"><summary>Region measurements</summary>
+          <div class="scroll"><table><thead><tr><th>Line</th><th>X</th><th>Y</th><th>Width</th><th>Height</th><th>Ink px</th><th>Density</th><th>Parts</th></tr></thead><tbody id="boxes"></tbody></table></div>
+        </details>
+      </div>
+    </div>
+    <aside class="panel">
+      <div class="row"><i data-icon="tune"></i><h2>Parameters</h2><button id="reset" class="quiet"><i data-icon="reset"></i> Reset</button></div>
+      <form id="params" autocomplete="off">
+        <fieldset><legend>Enhancement</legend>
+          <label>Filter<select name="denoise"><option value="median">Median</option><option value="gaussian">Gaussian</option><option value="bilateral">Bilateral</option><option value="none">None</option></select></label>
+          <label id="kernel">Kernel size<select name="kernel" data-num>{% for n in [3,5,7,9] %}<option value="{{n}}">{{n}} × {{n}}</option>{% endfor %}</select></label>
+          <label>Correct lighting<input name="illumination" type="checkbox" checked></label>
+          <label>CLAHE clip limit<output></output><input type="range" name="clip" min="0" max="5" step=".1" value="1.5"></label>
+        </fieldset>
+        <fieldset><legend>Alignment &amp; ink</legend>
+          <label>Deskew<select name="deskew"><option value="projection">Projection</option><option value="hough">Hough lines</option><option value="none">Off</option></select></label>
+          <label>Threshold<select name="threshold"><option value="local">Local mean</option><option value="otsu">Otsu</option><option value="global">Global</option></select></label>
+          <label class="local">Window size<output></output><input type="range" name="window" min="11" max="101" step="2" value="41"></label>
+          <label class="local">Offset C<output></output><input type="range" name="offset" min="0" max="50" value="22"></label>
+          <label id="global" hidden>Cutoff<output></output><input type="range" name="cutoff" min="1" max="254" value="150"></label>
+        </fieldset>
+        <fieldset><legend>Segmentation</legend>
+          <label>Opening<select name="opening" data-num><option value="1">Off</option><option value="3">3 × 3</option><option value="5">5 × 5</option></select></label>
+          <label>Closing width<output></output><input name="join" type="range" min="3" max="91" step="2" value="45"></label>
+          <label>Minimum area<output></output><input name="min_area" type="range" min="1" max="120" value="14"></label>
+        </fieldset>
+      </form>
+      <p class="hint"><i data-icon="lock"></i> Local processing. Drop a JPG, PNG, WebP or PDF up to 16 MB here.</p>
+    </aside>
+  </div>
+</section>
+<section id="bench" hidden>
+  <div class="toolbar"><h1>Benchmarks</h1><a class="primary" href="/results/measurements.csv" download><i data-icon="download"></i> Raw CSV</a></div>
+  <p>24 held-out captures · 6 sheet layouts · 4 distortions per layout. Each row is a mean across the same 24 captures. Select a configuration to try it on your current page.</p>
+  <div id="cases"></div>
+  <article class="panel scroll"><table><thead><tr><th>Configuration</th><th>Line F1</th><th>Ink F1</th><th>Precision</th><th>Recall</th><th>PSNR (dB)</th><th>SSIM</th><th>MSE</th><th>Error (°)</th><th>Time (ms)</th></tr></thead><tbody id="scores"></tbody></table></article>
+  <p>Line detection uses one-to-one matches at IoU ≥ 0.50. Ink F1 measures individual pixels. Quality is measured before CLAHE and deskew against an aligned reference. Timings exclude decoding, metrics and export.</p>
+  <p>These are controlled composites of real handwriting from <a href="https://doi.org/10.5281/zenodo.18851954">ClozeFormHandwriting v1.0</a> by Chandola, Ravikiran and Saluja, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The rows are spaced apart by design. Performance on photographs of real exams remains unverified.</p>
+</section>
+</main>
+<dialog id="guide">
+  <div class="row"><h2>Lab guide</h2><button class="square" data-close aria-label="Close">×</button></div>
+  <h3>1. Choose a page</h3><p>Start with a sample or open a photo or PDF. Only the selected page is analyzed. Uploads stay in memory on your local server.</p>
+  <h3>2. Inspect the pipeline</h3><p>Pick a stage to see it beside the input. The binary preview shows the threshold result after rotation. In a mask, white indicates ink. Each blue box marks a candidate line, which may include printed text.</p>
+  <h3>3. Try an experiment</h3><p>On a shadowed page, turn off lighting correction. Compare global and local thresholds. Then try closing widths of 19 and 45 and watch how the boxes change. Reset restores the defaults.</p>
+  <h3>4. Interpret the numbers</h3><p>F1 balances precision and recall. Line F1 measures box matches, while ink F1 checks individual strokes. A perfect line score can hide stroke loss. External uploads have no ground truth and receive no accuracy score.</p>
+  <p>Export the selected image, bounding boxes or the current run details. The Benchmarks tab contains the full comparison.</p>
+</dialog>
+<dialog id="files"><div class="row"><h2>Export this run</h2><button class="square" data-close aria-label="Close">×</button></div>
+  <button class="outline" id="png">Selected stage · PNG</button><button class="outline" id="csv">Region measurements · CSV</button><button class="outline" id="json">Settings and results · JSON</button></dialog>
+<dialog id="zoom"><div class="row"><h2 id="zoomtitle"></h2><button class="square" data-close aria-label="Close">×</button></div><img alt="Enlarged sheet"></dialog>
+</body>
+</html>

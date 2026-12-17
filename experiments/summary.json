@@ -1,0 +1,304 @@
+{
+  "environment": {
+    "python": "3.13.2",
+    "opencv": "5.0.0",
+    "numpy": "2.3.2",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "defaults": {
+    "denoise": "median",
+    "kernel": 3,
+    "illumination": true,
+    "clip": 1.5,
+    "deskew": "projection",
+    "threshold": "local",
+    "window": 41,
+    "offset": 22,
+    "cutoff": 150,
+    "opening": 1,
+    "join": 45,
+    "min_area": 14
+  },
+  "changes": {
+    "Default": {},
+    "Raw + global": {
+      "denoise": "none",
+      "illumination": false,
+      "clip": 0,
+      "threshold": "global",
+      "deskew": "none"
+    },
+    "Gaussian 3": {
+      "denoise": "gaussian"
+    },
+    "Bilateral 3": {
+      "denoise": "bilateral"
+    },
+    "Median 5": {
+      "kernel": 5
+    },
+    "No filter": {
+      "denoise": "none"
+    },
+    "Global 150": {
+      "threshold": "global"
+    },
+    "Otsu": {
+      "threshold": "otsu"
+    },
+    "Local C=12": {
+      "offset": 12
+    },
+    "Local C=32": {
+      "offset": 32
+    },
+    "Close 19": {
+      "join": 19
+    },
+    "Close 65": {
+      "join": 65
+    },
+    "Opening 3": {
+      "opening": 3
+    },
+    "Hough": {
+      "deskew": "hough"
+    },
+    "No correction": {
+      "illumination": false
+    }
+  },
+  "configs": {
+    "Default": {
+      "n": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "ink_f1": 0.80924,
+      "psnr": 23.99685,
+      "ssim": 0.86284,
+      "mse": 381.07443,
+      "angle_error": 0.32083,
+      "ms": 33.05292
+    },
+    "Raw + global": {
+      "n": 24,
+      "precision": 0.3417,
+      "recall": 0.39062,
+      "f1": 0.36087,
+      "ink_f1": 0.4406,
+      "psnr": 17.40337,
+      "ssim": 0.58436,
+      "mse": 2150.24412,
+      "angle_error": 4.49292,
+      "ms": 7.61458
+    },
+    "Gaussian 3": {
+      "n": 24,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75,
+      "ink_f1": 0.74071,
+      "psnr": 23.2878,
+      "ssim": 0.82123,
+      "mse": 411.52397,
+      "angle_error": 0.33875,
+      "ms": 33.47167
+    },
+    "Bilateral 3": {
+      "n": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "ink_f1": 0.81639,
+      "psnr": 22.55654,
+      "ssim": 0.76885,
+      "mse": 532.56402,
+      "angle_error": 0.31042,
+      "ms": 33.78958
+    },
+    "Median 5": {
+      "n": 24,
+      "precision": 0.99074,
+      "recall": 1.0,
+      "f1": 0.9951,
+      "ink_f1": 0.77467,
+      "psnr": 21.99701,
+      "ssim": 0.89158,
+      "mse": 474.95489,
+      "angle_error": 0.2875,
+      "ms": 33.43958
+    },
+    "No filter": {
+      "n": 24,
+      "precision": 0.98241,
+      "recall": 1.0,
+      "f1": 0.99047,
+      "ink_f1": 0.79362,
+      "psnr": 20.41252,
+      "ssim": 0.59167,
+      "mse": 650.54343,
+      "angle_error": 0.46208,
+      "ms": 33.26875
+    },
+    "Global 150": {
+      "n": 24,
+      "precision": 0.73148,
+      "recall": 0.74479,
+      "f1": 0.73775,
+      "ink_f1": 0.63849,
+      "psnr": 23.99685,
+      "ssim": 0.86284,
+      "mse": 381.07443,
+      "angle_error": 0.47042,
+      "ms": 29.34625
+    },
+    "Otsu": {
+      "n": 24,
+      "precision": 0.99537,
+      "recall": 1.0,
+      "f1": 0.99755,
+      "ink_f1": 0.82706,
+      "psnr": 23.99685,
+      "ssim": 0.86284,
+      "mse": 381.07443,
+      "angle_error": 0.29167,
+      "ms": 30.10417
+    },
+    "Local C=12": {
+      "n": 24,
+      "precision": 0.60987,
+      "recall": 0.64583,
+      "f1": 0.62545,
+      "ink_f1": 0.74823,
+      "psnr": 23.99685,
+      "ssim": 0.86284,
+      "mse": 381.07443,
+      "angle_error": 0.32417,
+      "ms": 33.87375
+    },
+    "Local C=32": {
+      "n": 24,
+      "precision": 0.99074,
+      "recall": 1.0,
+      "f1": 0.9951,
+      "ink_f1": 0.82674,
+      "psnr": 23.99685,
+      "ssim": 0.86284,
+      "mse": 381.07443,
+      "angle_error": 0.28333,
+      "ms": 32.92375
+    },
+    "Close 19": {
+      "n": 24,
+      "precision": 0.25293,
+      "recall": 0.55729,
+      "f1": 0.34673,
+      "ink_f1": 0.80924,
+      "psnr": 23.99685,
+      "ssim": 0.86284,
+      "mse": 381.07443,
+      "angle_error": 0.32083,
+      "ms": 32.18
+    },
+    "Close 65": {
+      "n": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "ink_f1": 0.80924,
+      "psnr": 23.99685,
+      "ssim": 0.86284,
+      "mse": 381.07443,
+      "angle_error": 0.32083,
+      "ms": 32.99417
+    },
+    "Opening 3": {
+      "n": 24,
+      "precision": 0.99074,
+      "recall": 1.0,
+      "f1": 0.9951,
+      "ink_f1": 0.79737,
+      "psnr": 23.99685,
+      "ssim": 0.86284,
+      "mse": 381.07443,
+      "angle_error": 0.32083,
+      "ms": 32.95042
+    },
+    "Hough": {
+      "n": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "ink_f1": 0.80914,
+      "psnr": 23.99685,
+      "ssim": 0.86284,
+      "mse": 381.07443,
+      "angle_error": 0.48667,
+      "ms": 37.4275
+    },
+    "No correction": {
+      "n": 24,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "ink_f1": 0.80934,
+      "psnr": 19.97716,
+      "ssim": 0.84373,
+      "mse": 1983.05966,
+      "angle_error": 0.31875,
+      "ms": 23.38333
+    }
+  },
+  "conditions": {
+    "shadow": {
+      "n": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "ink_f1": 0.85822,
+      "psnr": 29.33691,
+      "ssim": 0.91701,
+      "mse": 75.78993,
+      "angle_error": 0.36,
+      "ms": 33.04833
+    },
+    "blur": {
+      "n": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "ink_f1": 0.61461,
+      "psnr": 20.901,
+      "ssim": 0.85113,
+      "mse": 528.61774,
+      "angle_error": 0.25833,
+      "ms": 33.535
+    },
+    "noise": {
+      "n": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "ink_f1": 0.85045,
+      "psnr": 26.50641,
+      "ssim": 0.84552,
+      "mse": 145.37921,
+      "angle_error": 0.33667,
+      "ms": 33.22333
+    },
+    "faint": {
+      "n": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "ink_f1": 0.91369,
+      "psnr": 19.24309,
+      "ssim": 0.83771,
+      "mse": 774.51086,
+      "angle_error": 0.32833,
+      "ms": 32.405
+    }
+  }
+}

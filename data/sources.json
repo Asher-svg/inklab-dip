@@ -1,0 +1,770 @@
+[
+  {
+    "path": "data/train/3_dilate.png",
+    "sha256": "731a88b5eb42cc67df8923d45d6b8722a45d5d1e38de274ee082aa05461fb015"
+  },
+  {
+    "path": "data/test/4_Exposure.png",
+    "sha256": "274105bb6bd1614970350f2b16565ded31394677e3c88aa2717b58ba0be3f3d4"
+  },
+  {
+    "path": "data/test/1_Magnetic.png",
+    "sha256": "45b8ec129f014f86ceb28680c30af880f1b2493f4dadd5e8d58410e23b4e7f2f"
+  },
+  {
+    "path": "data/train/5_Symmetry.png",
+    "sha256": "59a396dbc65112b2d94182afd148956e50d6fd9265afde75b3b04947ca69ade7"
+  },
+  {
+    "path": "data/train/1_Predictor.png",
+    "sha256": "316c2ef1e8054d6c7e4ae880a446dbc7312e272cad24c24030e2a698fa796f78"
+  },
+  {
+    "path": "data/test/4_Behavior.png",
+    "sha256": "e3eded4a2c0ac0de7345508f4b5843298770f7caeee92e10d75c349f0e8ed336"
+  },
+  {
+    "path": "data/train/2_Conductive.png",
+    "sha256": "a7b984467803650bec17fa8d76199825cbae0421247b603a95110c789e2e1fb4"
+  },
+  {
+    "path": "data/test/1_Nucleotide.png",
+    "sha256": "1f97608571caf987d01c7dec9d803756592628fb0c71919b2e35b2ee8539808d"
+  },
+  {
+    "path": "data/train/2_Integer.png",
+    "sha256": "97c81fe00d2d33f65ed055b6286242167854862f9fbf64a78f9cef30258f4692"
+  },
+  {
+    "path": "data/train/3_Piezoelectric.png",
+    "sha256": "4b876409ccbedbcc1eaa80abbb8df5a8888bec3f9e3d20022ce39fe6dc695b46"
+  },
+  {
+    "path": "data/train/2_do duty.png",
+    "sha256": "13a411a2206b36553e7a9a01118e295bd4a2a323b086bb07b6c90eb22b7fbfef"
+  },
+  {
+    "path": "data/test/5_Enzymes.png",
+    "sha256": "2989e808a2f8af611a4663a0eeb657711a25819294c8099ff28d812067c84248"
+  },
+  {
+    "path": "data/train/4_Cloudflare.png",
+    "sha256": "396d1bba0818c3b59e7e6e0ac2020eb0e3d1b191c51055624f44891c67d115fa"
+  },
+  {
+    "path": "data/train/2_Aluminum.png",
+    "sha256": "1ce1180ff569ddc14fca5aabdf50356a63fdd7d19cc94bffba7886d813b80d2c"
+  },
+  {
+    "path": "data/test/1_Megabyte.png",
+    "sha256": "af08da73eba97a830684cd96e33fea1159ea553f3d4132023d48d58f10773e17"
+  },
+  {
+    "path": "data/train/4_Dynamics.png",
+    "sha256": "b01aaabd5f7a65c89c87694e38112cc241f725ce910612f20a03af78d7827dd4"
+  },
+  {
+    "path": "data/test/1_Pendulum.png",
+    "sha256": "5c4c14a696f97464b96c1accff8904da96e93572c423e1ab3fa735f427ea5361"
+  },
+  {
+    "path": "data/test/2_ascertain.png",
+    "sha256": "c6eddd4a0f5fbb9f660ac7eb87a1c823d5052ecedeeb87a7993efe0d6faace6f"
+  },
+  {
+    "path": "data/train/6_Oscilloscope.png",
+    "sha256": "057a4f8b233bcbd3fb4fb6a820bc19ccf1831aa08ed284b799d1da78452388c5"
+  },
+  {
+    "path": "data/test/1_Compiler.png",
+    "sha256": "6e3fc207580ea63df23541b696b060fc512fe5164bb9c83b1e71a9dbaaad7168"
+  },
+  {
+    "path": "data/test/1_Osmosis.png",
+    "sha256": "9dde417f3f3729043e6adb16607b02af11ba3d7e3c713e237e6ca9a21b37cef4"
+  },
+  {
+    "path": "data/test/1_Carbonate.png",
+    "sha256": "6060c7a9b53cd8607ea5f2770e5e8115a5adac3de060d5791213390e1fe7219e"
+  },
+  {
+    "path": "data/test/1_Galactose.png",
+    "sha256": "af30747842739265661c4e47c9657d352796864e71a23840648176044cf800bb"
+  },
+  {
+    "path": "data/test/1_Lightbulb.png",
+    "sha256": "9e8a150e3745e846695ff25081665dd4e44de4a5ddad2963f13da0a3758cab50"
+  },
+  {
+    "path": "data/test/1_Migration.png",
+    "sha256": "3d1f1c8a2b26c96cfbe0e103609f140419d228ac7a067e2e22cc3c1ce4399e37"
+  },
+  {
+    "path": "data/test/3_Geologist.png",
+    "sha256": "ee495aae4d4f3e1e6299fb91d73a7c6f9b8b4e9b3c6135a2452c70f31abb948d"
+  },
+  {
+    "path": "data/train/5_Datagram.png",
+    "sha256": "a5586c1c89262fd8249e5b50cd1f24c159374698e5a5862f13d0189052923d5a"
+  },
+  {
+    "path": "data/train/1_Fabrication.png",
+    "sha256": "9244442b1d07cf29df4c58818b42f1bbc2efcfcd6a3c298d9a7ff9beebf6d6d8"
+  },
+  {
+    "path": "data/train/4_addition.png",
+    "sha256": "f932131f768f6419fbefb2b14b8d4a870e413b6d23210541f801c60f8b734de3"
+  },
+  {
+    "path": "data/train/2_Insulation.png",
+    "sha256": "5a28f6792f895e9e6b351dcce0cc05906cc5ca8c347a07c3bbc0eb9d610e893f"
+  },
+  {
+    "path": "data/train/1_Sapphire.png",
+    "sha256": "7d7353566ea8dc809e78d9525af5fa7632113c1caa4bb70a86a9ce74eea64d9b"
+  },
+  {
+    "path": "data/train/2_Packaging.png",
+    "sha256": "b9473db8421e7079dae31ec3a32d221515c6c9f549bb7f7544849c4b7a99852a"
+  },
+  {
+    "path": "data/test/1_Insulation.png",
+    "sha256": "4475b40aa2c1f145867995c0b8f605490fd8d216e8ca9edb22cf6174b365785f"
+  },
+  {
+    "path": "data/train/6_enrich.png",
+    "sha256": "2bc0a803800211d37ed5dee807aac3d42179387845ba80e6c2787bfc8ff6baf3"
+  },
+  {
+    "path": "data/train/1_excite.png",
+    "sha256": "b345fa765a9beee22a7782f4d1afaf004c2bce4819be50efe9ae0c1c02d059b3"
+  },
+  {
+    "path": "data/train/6_actuate.png",
+    "sha256": "4044acc2293d4a02308b3f39082bad53ffa65d3410b33aa0a755816cf4e75417"
+  },
+  {
+    "path": "data/test/1_Bytecode.png",
+    "sha256": "8b9f3f538337b15151465d5a0f6b1c79d5eb8cf1560ed152ac57962f9ea2fdcb"
+  },
+  {
+    "path": "data/train/4_Electron.png",
+    "sha256": "571f149069de5d5225f53fdc1773f9676cd29a829c2558fd39daa9a6ea6e681f"
+  },
+  {
+    "path": "data/train/2_Microchip.png",
+    "sha256": "a20a74e4041742f50f65943a0705f968b1e406ef18e70c780799fe8b21d373ef"
+  },
+  {
+    "path": "data/train/5_Pendulum.png",
+    "sha256": "298f6cb0ff44d2bd9faec344562a8199e21d542646798afcb90f6eb6c15a9387"
+  },
+  {
+    "path": "data/train/1_Research.png",
+    "sha256": "5a808a2dcecc6504edc8d5e82e8ab067503c8cc2270824829acfc01ebbe8e168"
+  },
+  {
+    "path": "data/train/5_Knowledge.png",
+    "sha256": "899dcc36c9a738c806df93f33bf5ac0953aa5334f73d4cf6be738fc8e83746d5"
+  },
+  {
+    "path": "data/test/5_Superfluid.png",
+    "sha256": "854e0d1446c09d67b03f2d0e3d6eb480be5109cb9f58cd1dd8022dcf8d5438d1"
+  },
+  {
+    "path": "data/test/1_Datastore.png",
+    "sha256": "8d776d608b467c5ae07487515d63a31cc117fb0adaf60f8ea4fc066386cd29b4"
+  },
+  {
+    "path": "data/train/3_commerce.png",
+    "sha256": "4ecd4b0ff7b141aab5b49a6563ee7c8f1dec9c1043b3e7d49de78253746ee6d8"
+  },
+  {
+    "path": "data/test/1_Capacity.png",
+    "sha256": "28e09e25346f90598bf5b1e75bcc88aa557f1fbe993d97042c632ac7c925ef11"
+  },
+  {
+    "path": "data/test/1_Fermentation.png",
+    "sha256": "2b597a3cd43bc71a46e463dccd928429eeb66037506016dbaa06ee50a64e467a"
+  },
+  {
+    "path": "data/train/6_Wireless.png",
+    "sha256": "2f67c9ce84f11d54232b8f9425ef27b3cd2f3ebed48fbfcb815ea92623b7d9c5"
+  },
+  {
+    "path": "data/train/3_Sensors.png",
+    "sha256": "2f15ee87d9d96c4cc8ce385d3266a0375075f1cffa76f92f4d8f9939bc638812"
+  },
+  {
+    "path": "data/test/1_Electric.png",
+    "sha256": "6eef75e15fadf5d475bd58b90dece7a2fdd80ba65663705df7857adb8b3ad902"
+  },
+  {
+    "path": "data/test/5_Organic.png",
+    "sha256": "1894ef207bf1c47fe8733970dbc72787a6e0cc3f99e82b4ecfc09b93c47b05df"
+  },
+  {
+    "path": "data/test/1_Paradigm.png",
+    "sha256": "e124ede2eaa98d42df7d4eb406731739e0f889b046a58150fedf672472f9080e"
+  },
+  {
+    "path": "data/train/4_Actuator.png",
+    "sha256": "d2307910b8cc1cfcdf369f6d97b8b25ed5d38d83736e6af6cad0a6725099e88c"
+  },
+  {
+    "path": "data/train/3_Security.png",
+    "sha256": "d24edb905f86096793934337bb044bd5fd2ac43b634efd35b1238f6ae60b50ca"
+  },
+  {
+    "path": "data/train/4_in among.png",
+    "sha256": "a91736f57b4603cb12cf0f182855a92f5f88a7a946dbf1d7f887020260e13261"
+  },
+  {
+    "path": "data/train/3_Datastore.png",
+    "sha256": "fac11c2c5d2a0a2879e53b86956beab25cab05c5d3e724ff128dea224c2cdf73"
+  },
+  {
+    "path": "data/train/5_Substrate.png",
+    "sha256": "2029f9486eb0dc43d73b8e8669bd60a5e7bb9830dbd88111c2e25e8311c1ea56"
+  },
+  {
+    "path": "data/train/4_Carbonate.png",
+    "sha256": "4a85dc7e2a2f664b730466ef39612f73e93d0ea1bca4f7ce4f5fee184d285deb"
+  },
+  {
+    "path": "data/train/5_Fermentation.png",
+    "sha256": "7bc613cd3ecf629ec65af50fe07d98738a38d1a606c15c21b42c50ae88725e6d"
+  },
+  {
+    "path": "data/train/1_Industry.png",
+    "sha256": "ce1c907b03b6b28be7cde03657a435358ceadd980fadb331d4d8e6b395c2fe37"
+  },
+  {
+    "path": "data/test/1_Photon.png",
+    "sha256": "a38f816ce198bd2c22646d9cb842d854ecb95677de0140af7e948769eabaa5fa"
+  },
+  {
+    "path": "data/train/5_Interfaces.png",
+    "sha256": "ffe23fb751a8a6ea3c319066004f402738c9532c30e5134bfd8177feba0f6f2d"
+  },
+  {
+    "path": "data/train/1_attention.png",
+    "sha256": "ca3f9d2c534955938ff66f5a4f23fbc30c28831e3fac3570e0b2ddbf8a429b55"
+  },
+  {
+    "path": "data/test/1_Cyberwar.png",
+    "sha256": "a8f4f6293ad6284c6b843e3fb1436a45743f49c719d6d22390042bfbe23ebd03"
+  },
+  {
+    "path": "data/train/2_coalesce.png",
+    "sha256": "d1af3d00fb12eedc667113f09aee5d45c7aa831b20041122127119b1a6622887"
+  },
+  {
+    "path": "data/train/5_Antibiotic.png",
+    "sha256": "6fd402042cb58cfe88446d236260364c0693d4e4b10d18c0b2be8e9511f30f05"
+  },
+  {
+    "path": "data/train/4_Diagnose.png",
+    "sha256": "5f01dc0e9b62ee42469a58bbf0e52730f244097c622eba60a8ccd6dfa42696a3"
+  },
+  {
+    "path": "data/train/1_Waveform.png",
+    "sha256": "34940de1311be5a48fe31ab31e5cdd49cc92ee8aed6be5301fc50e441cb735ad"
+  },
+  {
+    "path": "data/train/4_Bioscope.png",
+    "sha256": "132d7a7be20b3c27cedc59d37cdc1e2d9c767908d00d867b9b7d3f1f68da07bf"
+  },
+  {
+    "path": "data/train/2_Gasoline.png",
+    "sha256": "90475b7e7c322efdc08aae60f943f48d1ee1affde842a6f2fb12d845d6b87539"
+  },
+  {
+    "path": "data/test/3_Filament.png",
+    "sha256": "a0da5cf1732008d8939b28aaa230c29758bf3faea09395ec5fccc0dd0f8c57f6"
+  },
+  {
+    "path": "data/train/1_between.png",
+    "sha256": "d936988092b3b4840444412461732b6fc8ffe3ffb5bab8777971e73217232872"
+  },
+  {
+    "path": "data/test/6_fourteen.png",
+    "sha256": "f1e63a05909de6c63a16b531537b09dd68441d5135819bb9c0cbd55ed091bd5f"
+  },
+  {
+    "path": "data/train/5_destined.png",
+    "sha256": "47359f7adff379a8c970f0c588ff654e0fdbfdef3406deae00e68d82f3be8b9d"
+  },
+  {
+    "path": "data/train/4_ascertain.png",
+    "sha256": "ef0640f946eacd013fa4775c0fbcb6a337eb53421f9ec310f4df5292a3bb88c8"
+  },
+  {
+    "path": "data/test/4_Genomes.png",
+    "sha256": "2f07822203251433e6cb041db29a1d76bafcb7597f4b94da8d822ee580a890e2"
+  },
+  {
+    "path": "data/train/2_banter.png",
+    "sha256": "df6f8604c38beff8251ecbf465ba8f95afe77277bbbb6cf5ba383c61036e4cce"
+  },
+  {
+    "path": "data/train/4_Biodegradable.png",
+    "sha256": "c577d6c45705fc87b75ce932c2521e79f9258e7379352b75203e9e30acb6b1ed"
+  },
+  {
+    "path": "data/train/5_advance.png",
+    "sha256": "937055c3680259ff4e60c9bda4d8b36a47cfa4115c2eec22b81f0b2c440149fe"
+  },
+  {
+    "path": "data/train/5_condense.png",
+    "sha256": "1753ff36021286f3e34c849f487835f59bcbf3b4fdbc98f02440739f21cd9e6a"
+  },
+  {
+    "path": "data/train/6_electrical.png",
+    "sha256": "e9320291612ea26b160c67caea469a1d4ecc3f5e9c9c618e9933d35d34d4b9a8"
+  },
+  {
+    "path": "data/train/1_convey.png",
+    "sha256": "dc07573651bfec5d203c0adf979c5011b06ad2abcf5798046bb3239c0ac74cc1"
+  },
+  {
+    "path": "data/train/2_combust.png",
+    "sha256": "946e0454ff1d0d666b4468926ccd10a0a246215a646044db4ad2cf0f8e98b17b"
+  },
+  {
+    "path": "data/train/5_baking.png",
+    "sha256": "c890c43b331544abad5f73a88a9164f88091d8b2c3126580d41168a92492e531"
+  },
+  {
+    "path": "data/test/1_Orbiting.png",
+    "sha256": "e9f24dd578ccbac44b5dce4dc294c93551a99b70773c8785d923f386426c4155"
+  },
+  {
+    "path": "data/train/2_Organism.png",
+    "sha256": "6036a38e8a7bc6997d33b5dc4b52e6cd226482af4a04d863bdfe41b70c4e2787"
+  },
+  {
+    "path": "data/train/1_Emulator.png",
+    "sha256": "3a89d90f94715acee55d5d38d36a88fe3a340f687e07c1238b72c2e0c664cdea"
+  },
+  {
+    "path": "data/test/1_Integer.png",
+    "sha256": "a42f88695a78087792aeb1bbfe58dff69146687761c2a7345166bbc152d591a2"
+  },
+  {
+    "path": "data/train/1_Mutation.png",
+    "sha256": "393196bfa78f594ef3857178abe6e9cca08583ba184625378763af63249b1f91"
+  },
+  {
+    "path": "data/train/5_Doppler.png",
+    "sha256": "b7d221cdc68bcccde410d13d5dba82ee60779f70915c5eec2ea06a14f1c55297"
+  },
+  {
+    "path": "data/train/3_Valence.png",
+    "sha256": "5994e4b18f51c91e1468bf34ad5645d535754a27647e653e67b669abde89b28b"
+  },
+  {
+    "path": "data/test/1_Neutron.png",
+    "sha256": "75f68c62e5ed8b5ece2204c69743a24eedb4db6a6a41167ccac4278eedaee21c"
+  },
+  {
+    "path": "data/train/2_chit-chat.png",
+    "sha256": "c60210cae8b30286ad3e895ce9bf0c4238d361e7b5b54f11ccc7836550d5cda9"
+  },
+  {
+    "path": "data/train/1_Simulator.png",
+    "sha256": "8c003743fc1edffc057620735b5a2665a46dd9c79b99dc2a5ca6a463b06a55f6"
+  },
+  {
+    "path": "data/train/2_Coordinate.png",
+    "sha256": "351680a52811ceab0f5207811d037bf47a21877351261bfcc8c870ddb4fefa1e"
+  },
+  {
+    "path": "data/test/1_Bacteria.png",
+    "sha256": "a42d9b8b27e5e639cc89c51c8d3a93b65d07a845b6f976adb9b223a379bca285"
+  },
+  {
+    "path": "data/test/1_Cartography.png",
+    "sha256": "257bb4cef6e399e2c619406d26f010f2d0e280ff861bd149106172f3095f6792"
+  },
+  {
+    "path": "data/test/1_Computing.png",
+    "sha256": "7b00a6a1e80bea410eff29540217e9953b69bfe4ffcb9d7c6dd59c6fd2658286"
+  },
+  {
+    "path": "data/test/1_Friction.png",
+    "sha256": "2841d69308611b1fda8be9bf3750bd8811f7e0ff2edeacbb5501052b594a50c1"
+  },
+  {
+    "path": "data/test/4_Electrons.png",
+    "sha256": "4ed169579a9578d255c6c44767f375620a45abb803d636d78ed0effb5d387af4"
+  },
+  {
+    "path": "data/train/1_braise.png",
+    "sha256": "3ce8a0e06eafc6abd5a50a38a153ca5444946bd62359006e38c73429c8bec7d1"
+  },
+  {
+    "path": "data/train/2_Wireless.png",
+    "sha256": "228a2cbb24f82396316327c5dfd1154556db5442247770c0357719f5f8b77027"
+  },
+  {
+    "path": "data/train/6_Organic.png",
+    "sha256": "1550fcbb0362f7bf9404e6ec8fcc869047b6ddbb5a5f50c296e692c7f465e1c0"
+  },
+  {
+    "path": "data/test/1_Bionomics.png",
+    "sha256": "c1e413c5cc546fb8e1b9bd556d0499418eac7b14e9b04a36f8212d24fe2aefa4"
+  },
+  {
+    "path": "data/train/1_emphasis.png",
+    "sha256": "640b05ab4fb9c4f0be6814a8b768874e4cfb23858db5903bee593a7a689161c6"
+  },
+  {
+    "path": "data/train/2_dialog.png",
+    "sha256": "bbfee824f01f2c62342a7736ad81ed2da3b6efa61ee1f0e75e71c6bcb8729d75"
+  },
+  {
+    "path": "data/train/5_Sapphire.png",
+    "sha256": "42d5d396fb65546e5d151c62304e8a1a65e8a6478d7f363bc3d5d2cb1b988403"
+  },
+  {
+    "path": "data/train/1_create.png",
+    "sha256": "f9a811ec58222f1242af080782a5b32c35cb62ad4db49429f4b4102d8fabac10"
+  },
+  {
+    "path": "data/train/4_Database.png",
+    "sha256": "ddbe0c52271e2e786edf57852c8c92b69ae2ed370111cd7103d0cc22621bbbb9"
+  },
+  {
+    "path": "data/test/1_Database.png",
+    "sha256": "6080df382c5ea6b2d652378b6bdeb1d08f28e64d424d9d8944031dad30fbbf68"
+  },
+  {
+    "path": "data/train/5_discuss.png",
+    "sha256": "c33c9926e5ebe5b8d601abb537ca37c9d908c7bc0a982691ab7646e2a316e75d"
+  },
+  {
+    "path": "data/train/2_Logarithm.png",
+    "sha256": "23ca057444f0c8ae0704be080f4783776738734519bd1275dd3bf63205d08b6c"
+  },
+  {
+    "path": "data/train/4_Chargeable.png",
+    "sha256": "3bfdc83f99522b4aa66485e0003f3e68dd44d48f424e21c76fc847a30ca4599c"
+  },
+  {
+    "path": "data/test/4_Hologram.png",
+    "sha256": "4e1eb65d84829d712afcfbde62efc41c85610344412bdb413fe30d613104c115"
+  },
+  {
+    "path": "data/train/4_comprehend.png",
+    "sha256": "5673d912ccb8b040867ad011991bd20060fed7385b80386b012fdb4538f008d0"
+  },
+  {
+    "path": "data/train/3_Pathways.png",
+    "sha256": "87e23bd0f0858b24b2a93eb7cba92fbc1b8f3477d37a594e0c086415e07adbee"
+  },
+  {
+    "path": "data/test/5_Viscosity.png",
+    "sha256": "9efaf8aae9db8078ba05bfb3c2ebc358aaa8ef4d4dbb767f33d9d5fa1789710e"
+  },
+  {
+    "path": "data/train/6_Interlink.png",
+    "sha256": "e24f2b28e5c3ec1108ca4961d6284da9d4fafb97e136e2613642c6faec9b4100"
+  },
+  {
+    "path": "data/train/1_fissile.png",
+    "sha256": "149cb4e61268728d665f43c1fbacf109dfec3f084914f4fb01ae1ec1af0d6eb9"
+  },
+  {
+    "path": "data/train/1_Gravity.png",
+    "sha256": "851b9c94565f0a62868252e8294599941f8ec0fbae7efceff457faef9e867658"
+  },
+  {
+    "path": "data/train/6_Symmetry.png",
+    "sha256": "21b967a426fb7ac462a5d86ae7d8bf11bcd929e53c9b1c2c5629398cfb012dcc"
+  },
+  {
+    "path": "data/train/2_Magnetism.png",
+    "sha256": "ef36c815179daae912dbdc263afa3e20bdad7a85ad518ba8407b4e889e132ca3"
+  },
+  {
+    "path": "data/train/3_Magnetism.png",
+    "sha256": "a87d2650af2c2e0b920f632565032efa2a6636b51cbc49c204e89ad8670917f7"
+  },
+  {
+    "path": "data/test/1_Nanometer.png",
+    "sha256": "5f310996d58799344c8d187932d4048075a4ff3cb39885d708a38b8b35be9d21"
+  },
+  {
+    "path": "data/train/2_fester.png",
+    "sha256": "99701ee04bc675feeb1523386c9048278439e40f7ad500f9818be300582f77c9"
+  },
+  {
+    "path": "data/train/1_category.png",
+    "sha256": "ae67d3f120826da212ff24196926f43eaf8b1a42d8b72362b8ab08383c894eca"
+  },
+  {
+    "path": "data/test/5_Neutron.png",
+    "sha256": "d40033644ad4f54e53d58f6a4ac75f6b99b2d1e02732433ccd44292dfdd82e92"
+  },
+  {
+    "path": "data/train/5_Apply heat.png",
+    "sha256": "386696dca6cc165147780d3312a91f5e9c7d2ccb1e5724bdf19d708c1b55a05b"
+  },
+  {
+    "path": "data/train/5_Integrator.png",
+    "sha256": "87f656001fc8c6a58c97874520f8b5f1e991fd0136c3fca01f2ee0b75c4e80f6"
+  },
+  {
+    "path": "data/train/3_Neuralnet.png",
+    "sha256": "88c09d9682ac50be2cdebc12ecfadc8156013f843e7d470b3f5361fa2a02e9d6"
+  },
+  {
+    "path": "data/test/2_Zoological.png",
+    "sha256": "f389cff1b02412c478b3434a8eaf3d1456a0e72162625153f496fa8cdfa17a46"
+  },
+  {
+    "path": "data/train/2_Database.png",
+    "sha256": "02ea2c46ab772c0a069ed8ab93dfa94049198860389be88c5748a731ff27f3cf"
+  },
+  {
+    "path": "data/train/4_Capsules.png",
+    "sha256": "810e1f9bb71bf478930d21f9d96c36b19b7ca8ea9bd6c6ffa036c8bcc5146d02"
+  },
+  {
+    "path": "data/train/1_Fluidity.png",
+    "sha256": "8a935db0a9f6443c097580b5a450fe9f171e6a02071c479f56ca8f0ae407c7fa"
+  },
+  {
+    "path": "data/test/2_Photosphere.png",
+    "sha256": "3ccea1af200cf4da3bbf9a88d89927b4519306291167944527c4e6a51634ca31"
+  },
+  {
+    "path": "data/test/5_Container.png",
+    "sha256": "7323065e35606aa99dd3ee293999c50239c891ec4b89fde0d550882e71be8043"
+  },
+  {
+    "path": "data/test/2_Electron.png",
+    "sha256": "91be3caef237ff711a8eebe7e57f28d5cfee434175cd4c460581342fe9da5dd7"
+  },
+  {
+    "path": "data/train/1_Radiology.png",
+    "sha256": "6ef4ea8c2a516a8038c470d17dc8d29eea597104ba0600318d21700ef1380a74"
+  },
+  {
+    "path": "data/test/1_Infrared.png",
+    "sha256": "abc06f92216008d1d674046cd2ed0aee481a2851a6ff9c8cfb566bb71d2124eb"
+  },
+  {
+    "path": "data/train/1_Biosynthesis.png",
+    "sha256": "b5343bceed53fcda21490925811c14821946a3e1872f6fb5a62ad95b49f45811"
+  },
+  {
+    "path": "data/test/1_Monitor.png",
+    "sha256": "a43a853e44df3fb01c51b0e766eb591abb5929966f60f3529cebba3d87b795f5"
+  },
+  {
+    "path": "data/test/1_Multiverse.png",
+    "sha256": "d2dc9a15f9a2e5cfff10549c03c37751df266a7dcd011a9af7d65e0e41caf844"
+  },
+  {
+    "path": "data/train/3_Autonomous.png",
+    "sha256": "76b14b95649f75c144c5a36cd37751b8d9c62898ac779daf14b1fbc7098feaea"
+  },
+  {
+    "path": "data/test/1_Amplifier.png",
+    "sha256": "bf8e5c93c77742d900eec2ba02677bd1d72b41f6cb0ded036babc2e6b98dbb24"
+  },
+  {
+    "path": "data/train/3_Transgenic.png",
+    "sha256": "76994ed90e46d1a2941fbac82c591947a7084e6b7eb5ab03b064dea83b8acb51"
+  },
+  {
+    "path": "data/test/1_Genetics.png",
+    "sha256": "9d1781474843db0cde831bf57f1c9081646dbfcdf4571d942cc59de64d99ff3d"
+  },
+  {
+    "path": "data/test/1_Mycology.png",
+    "sha256": "2094841b84892e0158f6af53f9e57019eb1b0bdb634a78a9b6ba5b3269488bab"
+  },
+  {
+    "path": "data/train/1_Reactivity.png",
+    "sha256": "4b68a6563ba700cf0e46116204cbd27dc6725edcbb4b6bc56de1b80e6998c355"
+  },
+  {
+    "path": "data/test/3_Symmetry.png",
+    "sha256": "9527c5a457382c9915905488b0fe59ffc8a1a2295ab25891c4c48477cf26076f"
+  },
+  {
+    "path": "data/test/1_Firewall.png",
+    "sha256": "1c48087a34ced48e185eeb8ffe8a22bb8845f0a10989713eb801c19ae85555de"
+  },
+  {
+    "path": "data/train/5_Crystal.png",
+    "sha256": "3759e894eb4e10368c4ab65cd4c7a9235719521ebb3d25289db09bee2fc65af2"
+  },
+  {
+    "path": "data/train/1_Battery.png",
+    "sha256": "5a41672ebe0f9898e0ac27a50f98e2a7d82ea3dfbbdad8bf11aae8fe62a31303"
+  },
+  {
+    "path": "data/test/1_Bionics.png",
+    "sha256": "b940149d1852545aeccca3625542cea7f59810fe6ca0cf2f543c44c6238f82f6"
+  },
+  {
+    "path": "data/train/1_Adducing.png",
+    "sha256": "51eded9b17389157d178201ae933ee7b9686e0995635783aacd961d215905648"
+  },
+  {
+    "path": "data/train/3_Complexity.png",
+    "sha256": "e8276b9943758f5826bd05a05a4368695c8a129861d483258a85e975f6e750c1"
+  },
+  {
+    "path": "data/train/3_deduction.png",
+    "sha256": "8869d99a1044fcfbc2ae094de90ec32567f267f892cb1e0f4574178b1833ce9d"
+  },
+  {
+    "path": "data/train/2_Milliliter.png",
+    "sha256": "78b8aabd953b93d1a3de44c677fb849672cf9b6cf5ead0bf24f29349f1cb82cc"
+  },
+  {
+    "path": "data/train/4_Neutrino.png",
+    "sha256": "4b8aceac0914d6e193f01a3e321594fea5b198283f69ece4de39c6d63129dafa"
+  },
+  {
+    "path": "data/train/3_Elevation.png",
+    "sha256": "21a7ee1853bfcdb1df3f1d82bd1c752acebb4fbe251aec42db0b64e3f0d0421f"
+  },
+  {
+    "path": "data/test/1_Electron.png",
+    "sha256": "6ace82252f2efeb66465fd32dea36af39b0d2d803ad3063c8a7d002b95508356"
+  },
+  {
+    "path": "data/train/3_Adducing.png",
+    "sha256": "108d7091a1d904390ee26d5d25e17da30c1ba287b76c7f696ef8e84069457872"
+  },
+  {
+    "path": "data/train/6_Vaporizer.png",
+    "sha256": "d671cf802176adb02f0530157a4e2c5c0c4fb7719d1f62a17622fa8486bacdf8"
+  },
+  {
+    "path": "data/train/2_Bionics.png",
+    "sha256": "ae80b4cdff7a9b6602c7e9bb49dbee5fb434ba4970bf35ba1b880930e1125abe"
+  },
+  {
+    "path": "data/train/3_Cloudflare.png",
+    "sha256": "6e8bf73e6be18889abbb8b61422f2ba8bd3940d35dedc2545f27cd75062fac07"
+  },
+  {
+    "path": "data/test/4_Gradient.png",
+    "sha256": "cb607318d5dc4bfe414175642245b3db60c7d092f4814e7de18167ce9a0a94f3"
+  },
+  {
+    "path": "data/train/6_Database.png",
+    "sha256": "78aba189778258486190c483244b66732e3d567d3bfa03ff1c5400da53f13d5d"
+  },
+  {
+    "path": "data/train/1_Interfaces.png",
+    "sha256": "8606a0f0ae552c5d1637cf8c75e1f76574ba8546a1164983802f49b701abb0a1"
+  },
+  {
+    "path": "data/test/2_Overload.png",
+    "sha256": "34241a61bd801d7913fe2defc09555b5f723580fa8716449601203f912ad8648"
+  },
+  {
+    "path": "data/test/1_Cyberlink.png",
+    "sha256": "3c377e6ad45b083eeab6d3c209907062673ab7234fed8e959fecdd5e4295942e"
+  },
+  {
+    "path": "data/train/2_Vertical.png",
+    "sha256": "8bbe2e32ac380ccb8e7882e2c9d63a9e4c15a636f6ca56d4744aef49e6d00a89"
+  },
+  {
+    "path": "data/train/3_Metamaterial.png",
+    "sha256": "7cde08e78c1509fa79f84c365d3dac408935bedfe6c1675589e7cc06ed199a56"
+  },
+  {
+    "path": "data/train/3_Hydrocarbon.png",
+    "sha256": "b7a976f788559babe6e4afdf161cd5a7416632d06dcf279cbb4076fe821a421c"
+  },
+  {
+    "path": "data/test/2_Virtual.png",
+    "sha256": "43a767fc34c9c09c8cf995d76baf3653cf1a02c4759c2f75174f8616d8212049"
+  },
+  {
+    "path": "data/test/2_Photonic.png",
+    "sha256": "5d3eb7b89b183c0895181fde203f74693d20cabd5a0d5c89b751281e26943128"
+  },
+  {
+    "path": "data/test/1_Magnitude.png",
+    "sha256": "0c5dcadd1273b03df581e59685d44d64c1aefc73725d1beb0f77aec3923ebbd6"
+  },
+  {
+    "path": "data/test/3_Automated.png",
+    "sha256": "b5eca0a0be25f0dc535b178c2e8eb0847e4939e785daf010bae3ff39d4eae2ad"
+  },
+  {
+    "path": "data/train/1_Synthesis.png",
+    "sha256": "cae967f1f916009482ec8e6052a6e67a1fe174cc4500c1f3638708b9939fbf2d"
+  },
+  {
+    "path": "data/train/2_Datalogger.png",
+    "sha256": "f992324256cd92142cf7e064b0e847cb3d6e07c851cfdad4b993b9d652d592cd"
+  },
+  {
+    "path": "data/test/1_Elevation.png",
+    "sha256": "14f21d965ab855d39f4770b297da4d5960a59441294f30261d99abc21a92be56"
+  },
+  {
+    "path": "data/test/3_Periodic.png",
+    "sha256": "a7272b19df983f5e53919e0afe8a37a14ffc6fb04f1d01cc291b3683f2081ff6"
+  },
+  {
+    "path": "data/test/1_Corrosion.png",
+    "sha256": "29a4c8054cd4a09b6964ef24f91813dbedcefc8b00fa345d36fccd2e98d20243"
+  },
+  {
+    "path": "data/train/4_discussant.png",
+    "sha256": "7c2c9b3717364c6c0c61182ee9351a50a038e6568ed33e26e3f97258a4fa48cd"
+  },
+  {
+    "path": "data/train/6_Epigenetics.png",
+    "sha256": "c475d9b8ab1395452d2a21b24c4d3be8f138f5b85e7d85805199b561b793696b"
+  },
+  {
+    "path": "data/train/4_Synthetic.png",
+    "sha256": "8f77adb05e7b62819a4af31448031bdd88f1dbf3a19193770c87d80fe5d7d573"
+  },
+  {
+    "path": "data/train/4_Geometer.png",
+    "sha256": "80035b998d1bfad65866ce4af13928086d232172450fe0d229bb8bb881ee3185"
+  },
+  {
+    "path": "data/train/4_Datalogger.png",
+    "sha256": "a1eba3f357967bbb8bdbf26ab885c2e1ce7758341a2ef85a4cc9f6df694ed29e"
+  },
+  {
+    "path": "data/test/1_Monolith.png",
+    "sha256": "08ab186387943b254f84a674b8e5a53b0d4fb850e074492bb5551061c833a358"
+  },
+  {
+    "path": "data/train/3_desist.png",
+    "sha256": "db5fc17dd56aed5f2cd738f384a6e1ae20a0720b3fc2628ac468fe84523edce4"
+  },
+  {
+    "path": "data/test/2_Security.png",
+    "sha256": "6f87d67c5a69271b149cd3fa0e1977f3f6063422266395eb95781dc6a840d25a"
+  },
+  {
+    "path": "data/train/2_explode.png",
+    "sha256": "6ceb46862e98a0c4d285ee935a2f94afd3527737feb912312f1e996228b8ada0"
+  },
+  {
+    "path": "data/train/1_Logarithm.png",
+    "sha256": "213548310b9e4cc57604d84add0b2a7d1893f591eb66a3b9efbeaf6ed507a677"
+  },
+  {
+    "path": "data/test/1_Oscilloscope.png",
+    "sha256": "2a7a82f0ff3ee8d50f1dfc6f20fd8be78ef745c32c8b073d46fd37d20422e767"
+  }
+]
