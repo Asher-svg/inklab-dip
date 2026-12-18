@@ -7,7 +7,7 @@
   <link rel="icon" href="/static/ink.svg" type="image/svg+xml">
   <script defer src="/static/lab.js"></script>
 </head>
-<body>
+<body data-hosted="{{ 1 if hosted else 0 }}" data-max-mb="{{ max_mb }}">
 <header>
   <div class="top wrap">
     <a class="brand" href="/"><img src="/static/ink.svg" alt="" width="35" height="35">InkLab</a>
@@ -25,6 +25,7 @@
     <select aria-label="PDF page" id="page" hidden></select>
     <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" id="file" hidden>
     <button class="outline" id="upload"><i data-icon="upload"></i> Open file</button>
+    {% if hosted %}<small class="upload-note">Cloud processing · Anonymized files only · 4 MB max</small>{% endif %}
     <span id="status" role="status">Processing…</span>
     <button class="primary" id="export" disabled><i data-icon="download"></i> Export</button>
   </div>
@@ -74,7 +75,7 @@
           <label>Minimum area<output></output><input name="min_area" type="range" min="1" max="120" value="14"></label>
         </fieldset>
       </form>
-      <p class="hint"><i data-icon="lock"></i> Local processing. Drop a JPG, PNG, WebP or PDF up to 16 MB here.</p>
+      <p class="hint"><i data-icon="lock"></i> {% if hosted %}Uploads are processed on Vercel. Use anonymized JPG, PNG, WebP or PDF files up to 4 MB. For private pages use the local app.{% else %}Local processing. Drop a JPG, PNG, WebP or PDF up to 16 MB here.{% endif %}</p>
     </aside>
   </div>
 </section>
@@ -89,7 +90,7 @@
 </main>
 <dialog id="guide">
   <div class="row"><h2>Lab guide</h2><button class="square" data-close aria-label="Close">×</button></div>
-  <h3>1. Choose a page</h3><p>Start with a sample or open a photo or PDF. Only the selected page is analyzed. Uploads stay in memory on your local server.</p>
+  <h3>1. Choose a page</h3><p>Start with a sample or open a photo or PDF. Only the selected page is analyzed. {% if hosted %}The complete upload goes to the server for each analysis. Use anonymized files only. Previews are compressed. PNG export uses the full processed resolution.{% else %}Uploads stay in memory on your local server.{% endif %}</p>
   <h3>2. Inspect the pipeline</h3><p>Pick a stage to see it beside the input. The binary preview shows the threshold result after rotation. In a mask, white indicates ink. Each blue box marks a candidate line, which may include printed text.</p>
   <h3>3. Try an experiment</h3><p>On a shadowed page, turn off lighting correction. Compare global and local thresholds. Then try closing widths of 19 and 45 and watch how the boxes change. Reset restores the defaults.</p>
   <h3>4. Interpret the numbers</h3><p>F1 balances precision and recall. Line F1 measures box matches, while ink F1 checks individual strokes. A perfect line score can hide stroke loss. External uploads have no ground truth and receive no accuracy score.</p>

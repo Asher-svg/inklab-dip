@@ -723,3 +723,12 @@ body.drag {
     line-height: 22px;
   }
 }
+@media (max-width: 1060px) {
+  .toolbar:has(.upload-note) {
+    flex-wrap: wrap;
+  }
+  .upload-note {
+    width: 100%;
+    order: 5;
+  }
+}

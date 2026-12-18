@@ -6,9 +6,15 @@ Muhammad Asher and Abdul Wahab Babar
 
 InkLab straightens and enhances scanned handwriting, extracts ink, then measures candidate lines. The local Python and OpenCV application includes a browser interface, 32 sample images, reference labels and reproducible comparisons. No account, model, API key or external grading service is required.
 
-[Technical report](reports/InkLab-Report.pdf) · [Dataset and attribution](data/README.md) · [Example outputs](reports/example/) · [360 measurements](experiments/measurements.csv) · [Demo guide](DEMO.md)
+[Open the live demo](https://inklab-dip.vercel.app/) · [Technical report](reports/InkLab-Report.pdf) · [Dataset and attribution](data/README.md) · [Example outputs](reports/example/) · [360 measurements](experiments/measurements.csv) · [Demo guide](DEMO.md)
 
 ![InkLab workspace comparing a shadowed sheet to eight extracted lines](reports/workspace.png)
+
+## Hosted demo
+
+The [Vercel deployment](https://inklab-dip.vercel.app/) runs the same OpenCV analysis as the local app. Try the bundled samples without installing anything. Uploaded files are sent to Vercel for processing each time you change settings or export a stage. Use only anonymized, permitted files up to 4 MB. Use the local version for private pages or larger files up to 16 MB.
+
+Hosted previews are compressed after analysis. PNG export uses the full processed resolution. The displayed benchmark table comes from the recorded experiments, while the workspace shows runtime for the current request.
 
 ## Run locally
 

@@ -1,4 +1,7 @@
 "use strict";
+const hosted = document.body.dataset.hosted === "1";
+const maxMB = Number(document.body.dataset.maxMb);
+let completedRequest;
 const $ = (s) => document.querySelector(s);
 const all = (s) => [...document.querySelectorAll(s)];
 const icons = {
@@ -211,12 +214,17 @@ function refresh(wait = 0) {
         body,
         signal: controller.signal,
       });
+      if (res.status === 413)
+        throw Error("Choose a file up to " + maxMB + " MB.");
+      if (!res.headers.get("content-type")?.includes("application/json"))
+        throw Error("The server could not process this page. Please retry.");
       const data = await res.json();
       if (current !== seq) return;
       if (!res.ok) throw Error(data.error || "Unable to process the page.");
+      completedRequest = body;
       run = data;
       render();
-      $("#status").textContent = "Processed locally";
+      $("#status").textContent = hosted ? "Processed" : "Processed locally";
       $("#status").className = "";
       $("#export").disabled = false;
     } catch (err) {
@@ -230,6 +238,11 @@ function refresh(wait = 0) {
 }
 function useFile(f) {
   if (!f) return;
+  if (f.size > maxMB * 1024 * 1024) {
+    $("#error").textContent = "Choose a file up to " + maxMB + " MB.";
+    $("#error").hidden = false;
+    return;
+  }
   file = f;
   $("#custom")?.remove();
   const custom = new Option(f.name, "custom", true, true);
@@ -311,8 +324,32 @@ function textFile(name, text) {
   download(name, url);
   setTimeout(() => URL.revokeObjectURL(url), 3000);
 }
-$("#png").onclick = () =>
-  download(steps[selected][0] + ".png", $("#after").src);
+$("#png").onclick = async () => {
+  const stage = steps[selected][0];
+  if (!hosted) return download(stage + ".png", $("#after").src);
+  const button = $("#png");
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = "Preparing PNG…";
+  try {
+    const body = new FormData();
+    for (const [key, value] of completedRequest.entries()) body.set(key, value);
+    body.set("export", stage);
+    const res = await fetch("/api/analyze", { method: "POST", body });
+    if (!res.ok || res.headers.get("content-type") !== "image/png")
+      throw new Error("PNG export failed. Try a smaller page.");
+    const url = URL.createObjectURL(await res.blob());
+    download(stage + ".png", url);
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  } catch (err) {
+    $("#files").close();
+    $("#error").textContent = err.message;
+    $("#error").hidden = false;
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
+  }
+};
 $("#json").onclick = () => {
   const { stages, ...rest } = run;
   textFile(
