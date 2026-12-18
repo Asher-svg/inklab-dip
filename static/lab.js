@@ -77,7 +77,8 @@ const steps = [
     "Fit a box around the ink in each candidate line. Reduce the closing width to split distant words.",
   ],
 ];
-const form = $("#params"),
+const mode = $("#mode"),
+  form = $("#params"),
   sample = $("#sample"),
   page = $("#page");
 let selected = 8,
@@ -86,12 +87,20 @@ let selected = 8,
   seq = 0,
   timer,
   controller;
+const rowHelp = {
+  mask: "Suppress detected notebook rules and dense edge marks. Filter out small components.",
+  grouped:
+    "Show connected strokes inside each horizontal band. Row boundaries come from gaps in the ink profile.",
+  regions:
+    "Fit one box per band of writing. Check for missed rows and adjust the threshold if needed.",
+};
 function showStage(n) {
   selected = n;
   const [key, , title, help] = steps[n];
   $("#outputTitle").textContent = title;
   $("#step").textContent = n + 1 + " / " + steps.length;
-  $("#explanation").textContent = help;
+  $("#explanation").textContent =
+    run && run.stats.mode !== "classic" ? rowHelp[key] || help : help;
   all("#stages button").forEach((b, i) => {
     b.classList.toggle("active", i === n);
     b.setAttribute("aria-pressed", i === n);
@@ -126,8 +135,31 @@ function readSettings() {
   return s;
 }
 const fixed = (v, d = 3) => (v == null ? "—" : v.toFixed(d));
+function applySettings(settings) {
+  for (const [key, v] of Object.entries(settings)) {
+    const el = form.elements.namedItem(key);
+    if (el.type === "checkbox") el.checked = v;
+    else el.value = v;
+  }
+  readSettings();
+}
 function render() {
   const { stats: s, metrics: m, regions, stages, pages } = run;
+  if (s.mode === "auto") applySettings(s.settings);
+  const { rules, pitch, left_trim, right_trim } = s.layout;
+  const summary = [];
+  if (s.mode === "classic")
+    summary.push("Benchmark method. Closing width controls how words join.");
+  else {
+    if (rules) summary.push(rules + " rules detected, " + pitch + " px apart.");
+    if (left_trim || right_trim) summary.push("Dark margins filtered.");
+    summary.push(
+      s.mode === "auto"
+        ? "Settings estimated for this page. Adjust any value to tune."
+        : "Manual settings. Select Auto to recalculate.",
+    );
+  }
+  $("#mode-info").textContent = summary.join(" ");
   $("#before").src = stages.input;
   $("#resolution").textContent = s.width + " × " + s.height + " px";
   if (pages > 1 && page.options.length !== pages) {
@@ -196,11 +228,23 @@ function refresh(wait = 0) {
   const current = ++seq;
   clearTimeout(timer);
   controller?.abort();
+  reader.disabled = true;
+  transcript.readOnly = false;
+  reader.textContent = "Read handwriting";
+  note.textContent = $("#editor").hidden
+    ? readerHint
+    : "Existing draft. Read again to use the current boxes.";
+  $("#join-control").hidden = mode.value !== "classic";
+  form.elements.deskew.options[0].textContent =
+    mode.value === "classic" ? "Projection" : "Rules / projection";
+  $("#mode-info").textContent =
+    mode.value === "auto" ? "Measuring the page…" : "Applying settings…";
   $("#error").hidden = true;
   $("#status").textContent = "Processing…";
   $("#status").className = "busy";
   $("#export").disabled = true;
   const body = new FormData();
+  body.set("mode", mode.value);
   body.set("settings", JSON.stringify(readSettings()));
   if (file) {
     body.set("file", file);
@@ -227,9 +271,14 @@ function refresh(wait = 0) {
       $("#status").textContent = hosted ? "Processed" : "Processed locally";
       $("#status").className = "";
       $("#export").disabled = false;
+      reader.disabled = !run.regions.length;
+      if (reader.disabled)
+        note.textContent =
+          "No writing detected. Try a closer crop or adjust the threshold.";
     } catch (err) {
       if (current !== seq) return;
       $("#status").textContent = "Check input";
+      $("#mode-info").textContent = "Check the file and try again.";
       $("#error").textContent =
         err.message + " The previous preview is unchanged.";
       $("#error").hidden = false;
@@ -251,18 +300,30 @@ function useFile(f) {
   sample.value = "custom";
   page.replaceChildren();
   page.hidden = true;
+  mode.value = "auto";
+  selected = 8;
+  resetReader(true);
   refresh();
 }
 sample.onchange = () => {
   if (sample.value !== "custom") {
+    const switchedFile = !!file;
     file = null;
     $("#custom")?.remove();
     page.hidden = true;
     page.replaceChildren();
+    if (mode.value !== "classic" || switchedFile) {
+      mode.value = "classic";
+      form.reset();
+    }
+    resetReader(true);
     refresh();
   }
 };
-page.onchange = () => refresh();
+page.onchange = () => {
+  resetReader(false);
+  refresh();
+};
 $("#upload").onclick = () => $("#file").click();
 $("#file").onchange = (e) => {
   useFile(e.target.files[0]);
@@ -281,8 +342,16 @@ window.ondrop = (e) => {
     useFile(e.dataTransfer.files[0]);
   }
 };
-form.oninput = () => refresh(230);
+form.oninput = () => {
+  if (mode.value === "auto") mode.value = "rows";
+  refresh(230);
+};
+mode.onchange = () => {
+  if (mode.value === "classic") form.reset();
+  refresh();
+};
 $("#reset").onclick = () => {
+  mode.value = file ? "auto" : "classic";
   form.reset();
   refresh();
 };
@@ -310,6 +379,115 @@ all("[data-zoom],.board img").forEach(
       $("#zoom").showModal();
     }),
 );
+const reader = $("#read"),
+  transcript = $("#transcript"),
+  note = $("#reader-note");
+const readerHint = note.textContent;
+const drafts = new Map();
+let edited = false;
+function resetReader(newFile) {
+  if (newFile) drafts.clear();
+  $("#printout").textContent = "";
+  const saved = drafts.get(page.value || "1");
+  transcript.value = saved?.text || "";
+  edited = saved?.edited || false;
+  $("#editor").hidden = !saved;
+  $("#copy-status").textContent = "";
+  note.textContent = readerHint;
+}
+function saveDraft() {
+  drafts.set(page.value || "1", { text: transcript.value, edited });
+}
+transcript.oninput = () => {
+  edited = true;
+  saveDraft();
+  $("#copy-status").textContent = "Edited · Save before leaving.";
+};
+reader.onclick = async () => {
+  if (edited && !window.confirm("Replace your edits with a fresh reading?"))
+    return;
+  const current = seq;
+  const body = new FormData();
+  for (const [key, value] of completedRequest) body.set(key, value);
+  body.set("action", "transcribe");
+  reader.disabled = true;
+  transcript.readOnly = true;
+  reader.textContent = "Reading…";
+  note.textContent = "Reading " + run.stats.lines + " regions in English…";
+  $("#copy-status").textContent = "";
+  try {
+    const res = await fetch("/api/analyze", {
+      method: "POST",
+      body,
+      signal: controller.signal,
+    });
+    if (!res.headers.get("content-type")?.includes("application/json"))
+      throw Error("Could not read this page. Try a smaller crop.");
+    const data = await res.json();
+    if (current !== seq) return;
+    if (!res.ok) throw Error(data.error || "Please retry.");
+    const output = data.lines.map((line) => line.text).join("\n");
+    if (!output.trim())
+      throw Error("No text recognized. Try a sharper, closer photo.");
+    transcript.value = output;
+    transcript.scrollTop = 0;
+    edited = false;
+    saveDraft();
+    $("#editor").hidden = false;
+    const uncertain = data.lines
+      .filter((line) => line.review)
+      .map((line) => line.line);
+    note.textContent =
+      "Review and edit before saving." +
+      (uncertain.length
+        ? " Check line" +
+          (uncertain.length > 1 ? "s " : " ") +
+          uncertain.slice(0, 8).join(", ") +
+          (uncertain.length > 8 ? " and others." : ".")
+        : "");
+  } catch (err) {
+    if (current === seq) note.textContent = err.message;
+  } finally {
+    if (current === seq) {
+      reader.disabled = false;
+      transcript.readOnly = false;
+      reader.textContent = "Read handwriting";
+    }
+  }
+};
+$("#copy").onclick = async () => {
+  const message = $("#copy-status");
+  try {
+    await navigator.clipboard.writeText(transcript.value);
+    message.textContent = "Copied";
+  } catch {
+    transcript.focus();
+    transcript.select();
+    message.textContent = document.execCommand("copy")
+      ? "Copied"
+      : "Press Ctrl+C or ⌘C to copy.";
+  }
+};
+$("#txt").onclick = () =>
+  textFile("transcript-" + (page.value || 1) + ".txt", transcript.value);
+function preparePrint() {
+  const printing =
+    !$("#lab").hidden &&
+    !$("#editor").hidden &&
+    transcript.value.trim().length > 0;
+  document.body.classList.toggle("print-text", printing);
+  $("#printout").textContent = printing ? transcript.value : "";
+}
+$("#print").onclick = () => {
+  preparePrint();
+  window.print();
+};
+window.addEventListener("beforeprint", preparePrint);
+window.addEventListener("afterprint", () => {
+  document.body.classList.remove("print-text");
+  $("#printout").textContent = "";
+});
+
 function download(name, href) {
   const a = document.createElement("a");
   a.download = "inklab-" + (file ? "upload" : sample.value) + "-" + name;
@@ -423,14 +601,8 @@ async function benchmarks() {
         )
         .join("");
     tr.querySelector("button").onclick = () => {
-      for (const [key, v] of Object.entries({
-        ...data.defaults,
-        ...data.changes[k],
-      })) {
-        const el = form.elements.namedItem(key);
-        if (el.type === "checkbox") el.checked = v;
-        else el.value = v;
-      }
+      mode.value = "classic";
+      applySettings({ ...data.defaults, ...data.changes[k] });
       switchTab(false);
       showStage(8);
       refresh();

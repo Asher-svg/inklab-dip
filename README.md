@@ -4,7 +4,7 @@
 CEN 444 · Digital Image Processing Lab · Fall 2026 · Bahria University Islamabad, H-11<br>
 Muhammad Asher and Abdul Wahab Babar
 
-InkLab straightens and enhances scanned handwriting, extracts ink, then measures candidate lines. The local Python and OpenCV application includes a browser interface, 32 sample images, reference labels and reproducible comparisons. No account, model, API key or external grading service is required.
+InkLab straightens and enhances scanned handwriting, extracts ink, then measures candidate lines. The local Python and OpenCV application includes a browser interface, 32 sample images, reference labels and reproducible comparisons. Optional English handwriting recognition uses a bundled model. The app requires no account or API key.
 
 [Open the live demo](https://inklab-dip.vercel.app/) · [Technical report](reports/InkLab-Report.pdf) · [Dataset and attribution](data/README.md) · [Example outputs](reports/example/) · [360 measurements](experiments/measurements.csv) · [Demo guide](DEMO.md)
 
@@ -12,9 +12,20 @@ InkLab straightens and enhances scanned handwriting, extracts ink, then measures
 
 ## Hosted demo
 
-The [Vercel deployment](https://inklab-dip.vercel.app/) runs the same OpenCV analysis as the local app. Try the bundled samples without installing anything. Uploaded files are sent to Vercel for processing each time you change settings or export a stage. Use only anonymized, permitted files up to 4 MB. Use the local version for private pages or larger files up to 16 MB.
+The [Vercel deployment](https://inklab-dip.vercel.app/) runs the same OpenCV analysis as the local app. Try the bundled samples without installing anything. Uploaded files are sent to Vercel for processing each time you analyze a page, change settings, request a transcript or export a stage. Use only anonymized, permitted files up to 4 MB. Use the local version for private pages or larger files up to 16 MB.
 
 Hosted previews are compressed after analysis. PNG export uses the full processed resolution. The displayed benchmark table comes from the recorded experiments, while the workspace shows runtime for the current request.
+
+## Read a handwritten page
+
+1. Use **Open file** and select a sharp, upright image or PDF of one column of dark handwriting on light paper. Choose a page for a PDF.
+2. **Auto** estimates filter strength, contrast, threshold settings and minimum area. It looks for repeated horizontal ruling and dark margins, then splits the cleaned ink at gaps between rows. Check for one box per row. Changing a control switches to **Tune rows**. Select **Auto** to recalculate.
+3. Select **Read handwriting** below the images. Compare each line with the original. Edit the draft and select **Copy text**, **Save TXT** or **Print / PDF**. Choose **Save as PDF** in the browser print dialog to save selectable text.
+4. Drafts stay in the current browser tab while switching PDF pages. Save your work before opening another file, switching samples or reloading the page. A new reading may replace the draft.
+
+The reader uses the bundled [English PP-OCRv5 model](models/README.md) through ONNX Runtime on the same server as OpenCV. There is no separate OCR service. Up to 100 boxes can be read per request. The model can misread cursive, punctuation, names and numbers even on correctly segmented pages. Suggested lines to check are based on model scores and can miss errors. Crop the page if a border, another column or a strong perspective angle affects the result.
+
+The report and benchmark describe the **Classic** method, which remains the default on bundled samples. Auto and transcription are additional features. The reported F1 values do not measure their accuracy.
 
 ## Run locally
 
@@ -48,13 +59,13 @@ Open [127.0.0.1:5044](http://127.0.0.1:5044). The interface runs on your compute
 3. Reset, then try Motion blur. Compare the line F1 with the ink F1 to distinguish line detection from stroke preservation.
 4. Export a PNG, box measurements as CSV, or parameters and scores as JSON. Choose a benchmark row to load its settings.
 
-## Pipeline
+## Classic pipeline
 
 1. Decode and convert to grayscale. Compare median, Gaussian and bilateral filters.
 2. Estimate the paper using morphological closing and blur, divide out uneven lighting and apply CLAHE.
 3. Threshold using an integral-image local mean, Otsu or a global cutoff. Estimate skew from row projections or a Hough transform and rotate the mask and page together.
 4. Optionally open the mask, remove small connected components, dilate, close horizontal gaps and extract contours.
-5. Measure bounding boxes, ink area, density and component count. The detector does not classify printed versus handwritten content, transcribe responses or assign marks.
+5. Measure bounding boxes, ink area, density and component count. Boxes can include both printed and handwritten content. The optional reader runs after detection. The app does not assign marks.
 
 ## Measured results
 
@@ -82,6 +93,8 @@ python -m scripts.benchmark
 |---|---|
 | [app.py](app.py) | Local Flask service, file validation and PDF rendering |
 | [inklab/pipeline.py](inklab/pipeline.py) | Settings, filters, skew, segmentation, features |
+| [inklab/adaptive.py](inklab/adaptive.py) | Image-based parameter selection, ruling and margin detection, row grouping |
+| [inklab/transcribe.py](inklab/transcribe.py) | Optional English line recognition and review flags |
 | [inklab/metrics.py](inklab/metrics.py) | Quality, overlap and stroke scores |
 | [inklab/data.py](inklab/data.py) | Reference alignment and annotations |
 | [scripts/benchmark.py](scripts/benchmark.py) | Fifteen experimental configurations |

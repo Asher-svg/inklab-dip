@@ -41,6 +41,23 @@
           <div class="board"><img id="after" alt="Processed sheet"></div>
         </article>
       </div>
+      <section class="panel reader" aria-labelledby="read-title">
+        <div class="reader-head">
+          <div><h2 id="read-title">Handwriting to text</h2>
+            <small id="reader-note" role="status">English OCR · Check the line boxes before reading.</small>
+          </div>
+          <button id="read" class="primary" disabled>Read handwriting</button>
+        </div>
+        <div id="editor" hidden>
+          <textarea id="transcript" rows="8" spellcheck="false" aria-label="Editable transcript" autocomplete="off"></textarea>
+          <div class="text-actions">
+            <button class="outline" id="copy">Copy text</button>
+            <button class="outline" id="txt">Save TXT</button>
+            <button class="outline" id="print">Print / PDF</button>
+            <small role="status" id="copy-status"></small>
+          </div>
+        </div>
+      </section>
       <div class="panel stagebar">
         <div class="stagehead"><h2>Processing stages</h2><span id="step"></span></div>
         <div id="stages"></div><p id="explanation"></p>
@@ -55,6 +72,10 @@
     </div>
     <aside class="panel">
       <div class="row"><i data-icon="tune"></i><h2>Parameters</h2><button id="reset" class="quiet"><i data-icon="reset"></i> Reset</button></div>
+      <div class="mode-panel">
+        <label>Detection<select id="mode" autocomplete="off"><option value="auto">Auto</option><option value="rows">Tune rows</option><option value="classic" selected>Classic</option></select></label>
+        <small id="mode-info" role="status"></small>
+      </div>
       <form id="params" autocomplete="off">
         <fieldset><legend>Enhancement</legend>
           <label>Filter<select name="denoise"><option value="median">Median</option><option value="gaussian">Gaussian</option><option value="bilateral">Bilateral</option><option value="none">None</option></select></label>
@@ -71,7 +92,7 @@
         </fieldset>
         <fieldset><legend>Segmentation</legend>
           <label>Opening<select name="opening" data-num><option value="1">Off</option><option value="3">3 × 3</option><option value="5">5 × 5</option></select></label>
-          <label>Closing width<output></output><input name="join" type="range" min="3" max="91" step="2" value="45"></label>
+          <label id="join-control">Closing width<output></output><input name="join" type="range" min="3" max="91" step="2" value="45"></label>
           <label>Minimum area<output></output><input name="min_area" type="range" min="1" max="120" value="14"></label>
         </fieldset>
       </form>
@@ -92,12 +113,15 @@
   <div class="row"><h2>Lab guide</h2><button class="square" data-close aria-label="Close">×</button></div>
   <h3>1. Choose a page</h3><p>Start with a sample or open a photo or PDF. Only the selected page is analyzed. {% if hosted %}The complete upload goes to the server for each analysis. Use anonymized files only. Previews are compressed. PNG export uses the full processed resolution.{% else %}Uploads stay in memory on your local server.{% endif %}</p>
   <h3>2. Inspect the pipeline</h3><p>Pick a stage to see it beside the input. The binary preview shows the threshold result after rotation. In a mask, white indicates ink. Each blue box marks a candidate line, which may include printed text.</p>
-  <h3>3. Try an experiment</h3><p>On a shadowed page, turn off lighting correction. Compare global and local thresholds. Then try closing widths of 19 and 45 and watch how the boxes change. Reset restores the defaults.</p>
-  <h3>4. Interpret the numbers</h3><p>F1 balances precision and recall. Line F1 measures box matches, while ink F1 checks individual strokes. A perfect line score can hide stroke loss. External uploads have no ground truth and receive no accuracy score.</p>
+  <h3>3. Detect handwriting</h3><p>Uploads start in Auto. InkLab measures the page and looks for notebook rules and dark margins. Change any setting to tune the rows manually. Choose Auto to recalculate. Use a single column and crop out objects or large borders.</p>
+  <p>Choose Read handwriting to turn the current boxes into English text. Check the spelling, names and punctuation. Edit before copying, saving a TXT file or choosing Save as PDF in the print dialog. Save edits before opening another file or leaving the page.</p>
+  <h3>4. Try an experiment</h3><p>In Classic mode on a shadowed sample, turn off lighting correction. Compare global and local thresholds. Then try closing widths of 19 and 45 and watch how the boxes change. Reset restores the defaults.</p>
+  <h3>5. Interpret the numbers</h3><p>F1 balances precision and recall. Line F1 measures box matches, while ink F1 checks individual strokes. A perfect line score can hide stroke loss. The benchmark covers Classic mode only. OCR accuracy is unmeasured. External uploads have no ground truth and receive no accuracy score.</p>
   <p>Export the selected image, bounding boxes or the current run details. The Benchmarks tab contains the full comparison.</p>
 </dialog>
 <dialog id="files"><div class="row"><h2>Export this run</h2><button class="square" data-close aria-label="Close">×</button></div>
   <button class="outline" id="png">Selected stage · PNG</button><button class="outline" id="csv">Region measurements · CSV</button><button class="outline" id="json">Settings and results · JSON</button></dialog>
 <dialog id="zoom"><div class="row"><h2 id="zoomtitle"></h2><button class="square" data-close aria-label="Close">×</button></div><img alt="Enlarged sheet"></dialog>
+<pre id="printout"></pre>
 </body>
 </html>

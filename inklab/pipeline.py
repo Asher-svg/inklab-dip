@@ -6,6 +6,8 @@ from dataclasses import asdict, dataclass, fields
 import cv2 as cv
 import numpy as np
 
+from .adaptive import line_regions, ruled_angle, settings_for
+
 cv.setNumThreads(1)
 
 
@@ -196,10 +198,36 @@ def components(mask, s):
     return clean, groups, regions, int(keep.sum())
 
 
-def overlay(gray, regions):
+def overlay(gray, regions, compact=False):
     img = cv.cvtColor(gray, cv.COLOR_GRAY2BGR)
     color = (214, 74, 45)
     for i, r in enumerate(regions, 1):
+        if compact:
+            x, y = r["x"], r["y"]
+            scale = min(0.55, max(0.32, r["height"] / 65))
+            cv.rectangle(
+                img,
+                (x, y),
+                (x + r["width"] - 1, y + r["height"] - 1),
+                color,
+                1,
+                cv.LINE_AA,
+            )
+            t = str(i)
+            (tw, th), base = cv.getTextSize(t, cv.FONT_HERSHEY_SIMPLEX, scale, 1)
+            if x >= tw + 6:
+                cv.rectangle(img, (x - tw - 6, y), (x, y + th + base + 3), color, -1)
+                cv.putText(
+                    img,
+                    t,
+                    (x - tw - 3, y + th + 1),
+                    cv.FONT_HERSHEY_SIMPLEX,
+                    scale,
+                    (255, 255, 255),
+                    1,
+                    cv.LINE_AA,
+                )
+            continue
         x, y = r["x"] - 4, r["y"] - 4
         cv.rectangle(
             img, (x, y), (x + r["width"] + 7, y + r["height"] + 7), color, 2, cv.LINE_AA
@@ -222,7 +250,7 @@ def overlay(gray, regions):
     return img
 
 
-def process(image, s=Settings()):
+def process(image, s=Settings(), mode="classic"):
     start = time.perf_counter()
     if max(image.shape[:2]) > 1600:
         f = 1600 / max(image.shape[:2])
@@ -230,14 +258,26 @@ def process(image, s=Settings()):
     if min(image.shape[:2]) < 64:
         raise ValueError("Use a page at least 64 pixels wide and tall after scaling.")
     gray = cv.cvtColor(image, cv.COLOR_BGR2GRAY) if image.ndim == 3 else image
+    if mode not in ("classic", "auto", "rows"):
+        raise ValueError("Unknown segmentation mode.")
+    if mode == "auto":
+        s = settings_for(gray, s)
     filtered = denoise(gray, s.denoise, s.kernel)
     corrected = normalize_light(filtered) if s.illumination else filtered
     enhanced = cv.createCLAHE(s.clip, (8, 8)).apply(corrected) if s.clip else corrected
     raw_mask = binarize(enhanced, s)
-    angle = estimate_angle(raw_mask, s.deskew)
+    angle = (
+        ruled_angle(gray) if mode != "classic" and s.deskew == "projection" else None
+    )
+    if angle is None:
+        angle = estimate_angle(raw_mask, s.deskew)
     straight = rotate(enhanced, angle)
     ink = rotate(raw_mask, angle, True)
-    clean, groups, regions, count = components(ink, s)
+    info = {}
+    if mode == "classic":
+        clean, groups, regions, count = components(ink, s)
+    else:
+        clean, groups, regions, count, info = line_regions(ink, straight, s)
     stages = dict(
         input=image,
         gray=gray,
@@ -248,10 +288,12 @@ def process(image, s=Settings()):
         binary=ink,
         mask=clean,
         grouped=groups,
-        regions=overlay(straight, regions),
+        regions=overlay(straight, regions, compact=mode != "classic"),
     )
     stats = dict(
         rotation=angle,
+        mode=mode,
+        layout=info,
         components=count,
         lines=len(regions),
         settings=asdict(s),

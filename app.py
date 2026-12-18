@@ -25,6 +25,7 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from inklab.data import ROOT, records, sample
 from inklab.metrics import evaluate
 from inklab.pipeline import Settings, process
+from inklab.transcribe import recognize
 
 
 class MemoryRequest(Request):
@@ -154,7 +155,18 @@ def analyze():
             if not entry:
                 raise ValueError("Choose a sample or upload a file.")
             image, count = sample(entry), 1
-        stages, stats, regions = process(image, settings)
+        mode = request.form.get("mode", "auto" if file is not None else "classic")
+        stages, stats, regions = process(image, settings, mode)
+        if request.form.get("action") == "transcribe":
+            try:
+                return jsonify(lines=recognize(stages, stats, regions))
+            except ValueError:
+                raise
+            except Exception:
+                app.logger.exception("Handwriting recognition failed")
+                return jsonify(
+                    error="The handwriting reader is unavailable. Please retry or check your local model installation."
+                ), 503
         export = request.form.get("export")
         if export is not None:
             if export not in stages or export == "input":

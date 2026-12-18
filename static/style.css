@@ -732,3 +732,92 @@ body.drag {
     order: 5;
   }
 }
+.mode-panel {
+  padding: 14px 19px;
+  border-bottom: 1px solid var(--line);
+  background: #f8faff;
+}
+.mode-panel small {
+  display: block;
+  margin-top: 7px;
+}
+#mode {
+  color: #263ec7;
+  font-weight: 600;
+}
+.reader {
+  padding: 14px 18px;
+}
+.reader-head,
+.text-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.reader-head {
+  justify-content: space-between;
+}
+.reader-head small {
+  display: block;
+  margin-top: 3px;
+}
+.reader-head div {
+  flex: 1 1 245px;
+}
+.reader button {
+  margin: 0;
+}
+#transcript {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cfd7e6;
+  background: #fafbfe;
+  border-radius: 9px;
+  color: var(--ink);
+  margin: 14px 0;
+  resize: vertical;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.65;
+}
+#copy-status {
+  color: #263ec7;
+}
+#printout {
+  display: none;
+}
+@media (max-width: 540px) {
+  .reader {
+    padding: 12px;
+  }
+  .reader button {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  .text-actions {
+    gap: 6px;
+  }
+}
+@media print {
+  :root {
+    background: white;
+  }
+  body.print-text > :not(#printout) {
+    display: none !important;
+  }
+  .print-text #printout {
+    display: block;
+    margin: 0;
+    color: black;
+    font:
+      12pt/1.55 Georgia,
+      serif;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  @page {
+    margin: 20mm;
+  }
+}

@@ -12,6 +12,14 @@ Run the unit tests and start the local app as described in the README. Use the b
 4. Select Benchmarks and compare Default, Otsu and Raw + global. Line F1 and stroke-level F1 answer different questions. Show the blur case, then a new page. An unseen page has no ground-truth metrics.
 5. Export a PNG and a CSV. Explain where the custom mean threshold and illumination correction are implemented.
 
+## Show an unseen notebook page
+
+Choose **Open file** and select a permitted page. Use the local version for private material. Show the original beside **Binary**, then **Clean** and **Regions**. The thin printed rules can connect words and the dark binding holes can look like writing. Show how the automatic settings respond to this page.
+
+Explain that **Auto** measures contrast and noise to select the filter and threshold settings. It detects long repeated horizontal lines, estimates their spacing and suppresses dense edge marks. The row profile counts ink pixels at each height. Valleys in that profile separate writing lines. Changing a slider switches to **Tune rows**, and choosing **Auto** recalculates the settings.
+
+Select **Read handwriting**, compare the draft with the original and correct one word if needed. Copy the result or choose **Print / PDF** and save as PDF. A pretrained English model reads the cropped rows. It can misread an individual letter even when every line box is correct. The project evaluates the Classic image processing pipeline. Transcription accuracy would need its own ground-truth text and error analysis.
+
 ## Live code edits
 
 Open [inklab/pipeline.py](inklab/pipeline.py). The browser sends the displayed settings with every request. To change a fixed algorithm parameter live, edit the function body, restart the Python server, refresh and run the same input.
@@ -31,4 +39,4 @@ Open [inklab/pipeline.py](inklab/pipeline.py). The browser sends the displayed s
 - Thresholding a photo and then comparing it directly to the unrotated reference would mix alignment error with pixel quality. InkLab aligns references first.
 - Repeated captures of the same page share content. All four variants stay in one split.
 - A matched box can contain missing strokes. Check the pixel F1 as well as box overlap.
-- Each member should be ready to explain their own work, the whole pipeline and one failure case. The method has no handwriting recognition or grading stage.
+- Each member should be ready to explain their own work, the whole pipeline and one failure case. The optional recognizer is separate from the benchmark. The app does not grade answers.
