@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass, fields
 import cv2 as cv
 import numpy as np
 
-from .adaptive import line_regions, ruled_angle, settings_for
+from .adaptive import find_ruling, line_regions, ruled_angle, separate_ink, settings_for
 
 cv.setNumThreads(1)
 
@@ -105,13 +105,18 @@ def rotation(shape, angle):
     return cv.getRotationMatrix2D((w / 2, h / 2), angle, 1.0)
 
 
-def rotate(img, angle, mask=False):
+def rotate(img, angle, mask=False, *, shear=False):
     if not angle:
         return img.copy()
     h, w = img.shape[:2]
+    transform = rotation(img.shape, angle)
+    if shear:
+        # A vertical shear levels the rows while retaining text at the side edges.
+        slope = np.tan(np.radians(angle))
+        transform = np.array([[1.0, 0.0, 0.0], [-slope, 1.0, slope * w / 2]])
     return cv.warpAffine(
         img,
-        rotation(img.shape, angle),
+        transform,
         (w, h),
         flags=cv.INTER_NEAREST if mask else cv.INTER_LINEAR,
         borderValue=0 if mask else 245,
@@ -250,6 +255,20 @@ def overlay(gray, regions, compact=False):
     return img
 
 
+def isolate_writing(corrected, raw_mask, angle, guides, s):
+    """Use a second threshold only if it removes periodic notebook lines."""
+    if not guides[1] or not s.illumination or s.threshold != "local":
+        return None, None
+    candidate = separate_ink(corrected, raw_mask)
+    if candidate is None:
+        return None, None
+    strong, cutoff = candidate
+    if find_ruling(rotate(strong, angle, True))[1]:
+        # Equally dark rules still need geometric removal.
+        return None, None
+    return strong, cutoff
+
+
 def process(image, s=Settings(), mode="classic"):
     start = time.perf_counter()
     if max(image.shape[:2]) > 1600:
@@ -277,7 +296,25 @@ def process(image, s=Settings(), mode="classic"):
     if mode == "classic":
         clean, groups, regions, count = components(ink, s)
     else:
-        clean, groups, regions, count, info = line_regions(ink, straight, s)
+        guides = find_ruling(ink)
+        isolated, cutoff = isolate_writing(corrected, raw_mask, angle, guides, s)
+        shear = False
+        if isolated is not None and s.deskew == "projection":
+            text_angle = estimate_angle(isolated, "projection")
+            # A tilted camera can give the empty rules and text different slopes.
+            if 0.5 <= abs(text_angle - angle) <= 4:
+                shear = True
+                angle = text_angle
+                straight = rotate(enhanced, angle, shear=True)
+                ink = rotate(raw_mask, angle, True, shear=True)
+        strokes = (
+            ink if isolated is None else rotate(isolated, angle, True, shear=shear)
+        )
+        clean, groups, regions, count, info = line_regions(
+            strokes, straight, s, guides, isolated=isolated is not None
+        )
+        if isolated is not None:
+            info.update(ink_cutoff=cutoff, shear=shear)
     stages = dict(
         input=image,
         gray=gray,

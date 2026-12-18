@@ -152,6 +152,8 @@ function render() {
     summary.push("Benchmark method. Closing width controls how words join.");
   else {
     if (rules) summary.push(rules + " rules detected, " + pitch + " px apart.");
+    if (s.layout.ink_cutoff)
+      summary.push("Isolated dark ink below " + s.layout.ink_cutoff + ".");
     if (left_trim || right_trim) summary.push("Dark margins filtered.");
     summary.push(
       s.mode === "auto"
@@ -228,6 +230,7 @@ function refresh(wait = 0) {
   const current = ++seq;
   clearTimeout(timer);
   controller?.abort();
+  clearProof();
   reader.disabled = true;
   transcript.readOnly = false;
   reader.textContent = "Read handwriting";
@@ -236,7 +239,7 @@ function refresh(wait = 0) {
     : "Existing draft. Read again to use the current boxes.";
   $("#join-control").hidden = mode.value !== "classic";
   form.elements.deskew.options[0].textContent =
-    mode.value === "classic" ? "Projection" : "Rules / projection";
+    mode.value === "classic" ? "Projection" : "Auto alignment";
   $("#mode-info").textContent =
     mode.value === "auto" ? "Measuring the page…" : "Applying settings…";
   $("#error").hidden = true;
@@ -385,6 +388,104 @@ const reader = $("#read"),
 const readerHint = note.textContent;
 const drafts = new Map();
 let edited = false;
+// Keep the editable transcript as the single source of truth for every export.
+const proof = $("#proof"),
+  lineSelect = $("#line-select"),
+  lineEdit = $("#line-edit");
+let readingLines = [],
+  proofImage;
+function clearProof() {
+  proof.hidden = true;
+  proof.open = false;
+  readingLines = [];
+  proofImage = null;
+  lineSelect.replaceChildren();
+  lineEdit.value = "";
+  lineEdit.readOnly = false;
+  $("#raw-line").textContent = "";
+  $("#line-image").width = 0;
+}
+function syncProof() {
+  const rows = transcript.value.split("\n");
+  proof.hidden = !readingLines.length || rows.length !== readingLines.length;
+  if (!proof.hidden) {
+    const text = rows[lineSelect.selectedIndex];
+    if (lineEdit.value !== text) lineEdit.value = text;
+  }
+}
+function showLine() {
+  const i = lineSelect.selectedIndex;
+  if (!readingLines[i]) return;
+  const entry = readingLines[i];
+  $("#prev-line").disabled = i === 0;
+  $("#next-line").disabled = i === readingLines.length - 1;
+  $("#edge-note").hidden = !entry.edge;
+  $("#raw-line").textContent = entry.raw || "No characters recognized";
+  syncProof();
+  if (!proofImage?.naturalWidth) return;
+  const box = run.regions[i],
+    area = $("#line-image");
+  const { width, height } = run.stats;
+  const x = Math.max(0, box.x - 12),
+    y = Math.max(0, box.y - 5);
+  const w = Math.min(width - x, box.width + 24),
+    h = Math.min(height - y, box.height + 10);
+  const sx = proofImage.naturalWidth / width,
+    sy = proofImage.naturalHeight / height;
+  area.width = Math.round(w * sx);
+  area.height = Math.round(h * sy);
+  area
+    .getContext("2d")
+    .drawImage(
+      proofImage,
+      x * sx,
+      y * sy,
+      w * sx,
+      h * sy,
+      0,
+      0,
+      area.width,
+      area.height,
+    );
+  area.setAttribute("aria-label", "Handwriting on line " + (i + 1));
+}
+function startProof(lines) {
+  clearProof();
+  if (lines.length !== run.regions.length) return;
+  readingLines = lines;
+  for (const l of lines) {
+    lineSelect.add(
+      new Option(
+        "Line " + l.line + (l.edge ? " · Edge" : l.review ? " · Check" : ""),
+        String(l.line),
+      ),
+    );
+  }
+  lineSelect.selectedIndex = Math.max(
+    0,
+    lines.findIndex((l) => l.review),
+  );
+  proofImage = new Image();
+  proofImage.onload = showLine;
+  proofImage.src = run.stages.deskewed;
+  showLine();
+}
+lineSelect.onchange = showLine;
+$("#prev-line").onclick = () => {
+  lineSelect.selectedIndex--;
+  showLine();
+};
+$("#next-line").onclick = () => {
+  lineSelect.selectedIndex++;
+  showLine();
+};
+lineEdit.oninput = () => {
+  const rows = transcript.value.split("\n");
+  rows[lineSelect.selectedIndex] = lineEdit.value;
+  transcript.value = rows.join("\n");
+  transcript.oninput();
+};
+
 function resetReader(newFile) {
   if (newFile) drafts.clear();
   $("#printout").textContent = "";
@@ -400,6 +501,7 @@ function saveDraft() {
 }
 transcript.oninput = () => {
   edited = true;
+  syncProof();
   saveDraft();
   $("#copy-status").textContent = "Edited · Save before leaving.";
 };
@@ -412,6 +514,7 @@ reader.onclick = async () => {
   body.set("action", "transcribe");
   reader.disabled = true;
   transcript.readOnly = true;
+  lineEdit.readOnly = true;
   reader.textContent = "Reading…";
   note.textContent = "Reading " + run.stats.lines + " regions in English…";
   $("#copy-status").textContent = "";
@@ -434,23 +537,27 @@ reader.onclick = async () => {
     edited = false;
     saveDraft();
     $("#editor").hidden = false;
-    const uncertain = data.lines
-      .filter((line) => line.review)
-      .map((line) => line.line);
+    startProof(data.lines);
+    const uncertain = data.lines.filter((l) => l.review).length;
+    const edge = data.lines.filter((l) => l.edge).map((l) => l.line);
     note.textContent =
-      "Review and edit before saving." +
-      (uncertain.length
-        ? " Check line" +
-          (uncertain.length > 1 ? "s " : " ") +
-          uncertain.slice(0, 8).join(", ") +
-          (uncertain.length > 8 ? " and others." : ".")
-        : "");
+      "English spelling suggestions applied. " +
+      (uncertain
+        ? "Review " + uncertain + " of " + data.lines.length + " lines."
+        : "Review before saving.");
+    if (edge.length)
+      note.textContent +=
+        " Possible cutoffs on line" +
+        (edge.length > 1 ? "s " : " ") +
+        edge.slice(0, 6).join(", ") +
+        (edge.length > 6 ? " and others." : ".");
   } catch (err) {
     if (current === seq) note.textContent = err.message;
   } finally {
     if (current === seq) {
       reader.disabled = false;
       transcript.readOnly = false;
+      lineEdit.readOnly = false;
       reader.textContent = "Read handwriting";
     }
   }

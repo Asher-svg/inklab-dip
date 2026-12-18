@@ -821,3 +821,70 @@ body.drag {
     margin: 20mm;
   }
 }
+#proof {
+  background: #f6f8ff;
+  margin-top: 12px;
+  border: 1px solid #d8dff6;
+  border-radius: 10px;
+  padding: 0 14px;
+}
+#proof[open] {
+  padding-bottom: 14px;
+}
+#proof summary {
+  padding: 11px 0;
+  color: var(--blue);
+  font-size: 14px;
+}
+.proof-tools {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.proof-tools button,
+.proof-tools select {
+  height: 33px;
+  font-size: 13px;
+  padding: 0 12px;
+}
+.proof-tools button:disabled {
+  cursor: default;
+}
+#edge-note {
+  color: #934b00;
+}
+.proof-image {
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  background: #fff;
+  border: 1px solid #dee4f4;
+  border-radius: 6px;
+  padding: 6px;
+}
+#line-image {
+  max-width: 100%;
+  max-height: 86px;
+  height: auto;
+  width: auto;
+  object-fit: contain;
+}
+#raw-line {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+#proof label {
+  margin-top: 12px;
+}
+#line-edit {
+  padding: 8px;
+  width: 100%;
+  background: white;
+  cursor: text;
+  border: 1px solid #cfd7e6;
+  font-size: 16px;
+  border-radius: 6px;
+}

@@ -1,11 +1,14 @@
 """Optional, on-demand English OCR, separate from the DIP evaluation."""
 
+import re
 import threading
 from functools import lru_cache
 from pathlib import Path
 
 import cv2 as cv
 import numpy as np
+
+from .english import WORD, decode_english, dictionary, tidy
 
 MODEL = Path(__file__).resolve().parents[1] / "models" / "en_PP-OCRv5_rec_mobile.onnx"
 lock = threading.Lock()
@@ -33,10 +36,10 @@ def engine():
     return session, chars
 
 
-def read_line(img):
+def read_line(img, scale=1.0):
     with lock:
         session, chars = engine()
-    width = int(np.clip(round(48 * img.shape[1] / img.shape[0]), 8, 1536))
+    width = int(np.clip(round(48 * scale * img.shape[1] / img.shape[0]), 8, 1536))
     resized = cv.resize(img, (width, 48), interpolation=cv.INTER_LINEAR)
     normalized = (resized.astype(np.float32) - 127.5) / 127.5
     batch = np.zeros((1, 3, 48, max(320, width)), dtype=np.float32)
@@ -47,7 +50,32 @@ def read_line(img):
     keep = (ids != 0) & np.r_[True, ids[1:] != ids[:-1]]
     text = "".join(chars[i] for i in ids[keep]).strip()
     score = float(pred.max(axis=1)[keep].mean()) if keep.any() else 0.0
-    return text, score
+    draft = decode_english(pred, chars) if text else ""
+    # Preserve numbers and avoid aggressive changes to unusual strings.
+    if (
+        len(draft) < 0.78 * len(text)
+        or re.findall(r"\d+", text) != re.findall(r"\d+", draft)
+        or any(len(w) > 21 for w in WORD.findall(draft))
+    ):
+        draft = text
+    return text, score, draft
+
+
+def rank(reading):
+    raw, score, text = reading
+    if not text:
+        return -1
+    tokens = WORD.findall(text)
+    unknown = sum(len(w) for w in tokens if len(w) > 1 and w not in dictionary())
+    if text.count("(") != text.count(")"):
+        score -= 0.10
+    if re.search(r"[a-zA-Z]\d|[a-z]{3}[A-Z]", text):
+        score -= 0.03
+    return (
+        score
+        - 0.45 * unknown / max(1, len(text))
+        - 0.2 * abs(len(text) - len(raw)) / max(1, len(raw))
+    )
 
 
 def recognize(stages, stats, regions):
@@ -60,7 +88,9 @@ def recognize(stages, stats, regions):
         )
     if len(regions) > 100:
         raise ValueError("Over 100 regions found. Try Auto or crop to a single column.")
-    gray = rotate(stages["gray"], stats["rotation"])
+    gray = rotate(
+        stages["gray"], stats["rotation"], shear=stats["layout"].get("shear", False)
+    )
     enhanced = stages["deskewed"]
     h, w = gray.shape
     layout = stats["layout"]
@@ -84,14 +114,40 @@ def recognize(stages, stats, regions):
             # Small padding keeps descenders, while excluding most adjacent text.
             top = max(0, round(y + 0.5 * rh - 0.47 * pitch))
             bottom = min(h, round(y + 0.5 * rh + 0.53 * pitch))
+        dense = "ink_cutoff" in layout and 0.68 * pitch <= rh <= 1.2 * pitch
+        if dense:
+            # Retain ascenders and descenders in densely ruled notes.
+            border = max(3, round(0.2 * pitch))
+            left, right = max(left, x - border), min(right, x + rw + border)
+            top = max(0, round(y + rh / 2 - 0.52 * pitch))
+            bottom = min(h, round(y + rh / 2 + 0.52 * pitch))
         crop = gray[top:bottom, left:right]
         if crop.size == 0:
+            lines.append(
+                {"line": line_no, "text": "", "raw": "", "review": True, "edge": True}
+            )
             continue
-        text, score = read_line(crop)
-        uncertain = score < 0.94 or not text
-        if uncertain:
-            alt, conf = read_line(enhanced[top:bottom, left:right])
-            if alt and (not text or conf > score):
-                text, score = alt, conf
-        lines.append({"line": line_no, "text": text, "review": uncertain})
-    return lines
+        reading = read_line(crop)
+        if reading[1] < 0.94:
+            if dense:
+                top = max(0, round(y + rh / 2 - 0.495 * pitch))
+                bottom = min(h, round(y + rh / 2 + 0.495 * pitch))
+                alt = read_line(enhanced[top:bottom, left:right], 0.95)
+            else:
+                alt = read_line(enhanced[top:bottom, left:right])
+            if rank(alt) > rank(reading) + 0.012 and len(alt[0]) >= 0.80 * len(
+                reading[0]
+            ):
+                reading = alt
+        raw, score, draft = reading
+        edge = min(x, w - x - rw) <= max(2, round(0.006 * w))
+        lines.append(
+            {
+                "line": line_no,
+                "text": draft,
+                "raw": raw,
+                "review": score < 0.94 or not draft,
+                "edge": edge,
+            }
+        )
+    return tidy(lines)

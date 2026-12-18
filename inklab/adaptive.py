@@ -108,7 +108,7 @@ def _margin(gray, mask):
     return trim(density), trim(density[::-1])
 
 
-def _ruling(mask):
+def find_ruling(mask):
     h, w = mask.shape
     # A long horizontal opening suppresses text. A vertical tolerance covers slight curvature.
     tol = max(1, round(h / 900))
@@ -122,20 +122,40 @@ def _ruling(mask):
         if b - a < max(7, h * 0.015)
     ]
     if len(ys) < 3:
-        return None, [], 0
+        return [], 0
     gaps = np.diff(ys)
     plausible = gaps[(gaps > max(7, h * 0.009)) & (gaps < h * 0.19)]
     if len(plausible) < 2:
-        return None, [], 0
+        return [], 0
     pitch = round(np.median(plausible))
     consistent = np.abs(gaps - pitch) < max(3, 0.22 * pitch)
     if consistent.sum() < max(2, 0.45 * len(gaps)):
-        return None, [], 0
+        return [], 0
     good = [
         y
         for i, y in enumerate(ys)
         if (i and consistent[i - 1]) or (i < len(gaps) and consistent[i])
     ]
+    return good, pitch
+
+
+def separate_ink(corrected, local):
+    """Look for a darker ink layer on a page with independently detected rules."""
+    # A long guide connected to a vertical margin can make a single component
+    # out of entire paragraphs. Separate the two tones before labelling.
+    cutoff, dark = cv.threshold(
+        corrected, 0, 255, cv.THRESH_BINARY_INV | cv.THRESH_OTSU
+    )
+    strong = cv.bitwise_and(dark, local)
+    retained = cv.countNonZero(strong) / max(1, cv.countNonZero(local))
+    if not 0.08 < retained < 0.85:
+        return None
+    return strong, int(cutoff)
+
+
+def suppress_rules(mask, good):
+    h, w = mask.shape
+    tol = max(1, round(h / 900))
     # Only subtract persistent horizontal ink. Protect pen strokes crossing the rule.
     horizontal = cv.morphologyEx(
         mask, cv.MORPH_OPEN, np.ones((1, max(16, round(w * 0.065))), np.uint8)
@@ -147,7 +167,7 @@ def _ruling(mask):
     clean = cv.bitwise_and(mask, cv.bitwise_not(rules))
     # Restore short vertical crossings while leaving the rest of the rule blank.
     healed = cv.morphologyEx(clean, cv.MORPH_CLOSE, np.ones((2 * tol + 3, 1), np.uint8))
-    return cv.bitwise_and(healed, mask), good, pitch
+    return cv.bitwise_and(healed, mask)
 
 
 def _bands(mask, pitch):
@@ -180,16 +200,16 @@ def _bands(mask, pitch):
     return list(itertools.pairwise(cuts))
 
 
-def line_regions(ink, gray, s):
+def line_regions(ink, gray, s, guides, *, isolated=False):
     h, w = ink.shape
     left, right = _margin(gray, ink)
     work = ink.copy()
     work[:, :left] = 0
     if right:
         work[:, w - right :] = 0
-    cleaned, rules, pitch = _ruling(work)
-    if cleaned is not None:
-        work = cleaned
+    rules, pitch = guides
+    if pitch and not isolated:
+        work = suppress_rules(work, rules)
     if s.opening > 1:
         work = cv.morphologyEx(
             work,

@@ -20,10 +20,12 @@ Hosted previews are compressed after analysis. PNG export uses the full processe
 
 1. Use **Open file** and select a sharp, upright image or PDF of one column of dark handwriting on light paper. Choose a page for a PDF.
 2. **Auto** estimates filter strength, contrast, threshold settings and minimum area. It looks for repeated horizontal ruling and dark margins, then splits the cleaned ink at gaps between rows. Check for one box per row. Changing a control switches to **Tune rows**. Select **Auto** to recalculate.
-3. Select **Read handwriting** below the images. Compare each line with the original. Edit the draft and select **Copy text**, **Save TXT** or **Print / PDF**. Choose **Save as PDF** in the browser print dialog to save selectable text.
+3. Select **Read handwriting** below the images. Open **Compare with handwriting** to see a crop of the selected line, the raw OCR and the editable English draft. Use the arrows to move through the lines. An **Edge** warning means that a row may extend outside the photo. Check the source before trying to complete it. Edit the draft and select **Copy text**, **Save TXT** or **Print / PDF**. Choose **Save as PDF** in the browser print dialog to save selectable text.
 4. Drafts stay in the current browser tab while switching PDF pages. Save your work before opening another file, switching samples or reloading the page. A new reading may replace the draft.
 
-The reader uses the bundled [English PP-OCRv5 model](models/README.md) through ONNX Runtime on the same server as OpenCV. There is no separate OCR service. Up to 100 boxes can be read per request. The model can misread cursive, punctuation, names and numbers even on correctly segmented pages. Suggested lines to check are based on model scores and can miss errors. Crop the page if a border, another column or a strong perspective angle affects the result.
+On a ruled page, ink and paper can touch the same printed line. Auto tests a second threshold on the lighting-corrected page. When the dark layer separates the writing from the printed guides, it uses that layer for the row boxes. A small difference between ink and rule angles can be corrected by vertical shear, which keeps the side edges in view.
+
+The reader uses the bundled [English PP-OCRv5 model](models/README.md) through ONNX Runtime on the same server as OpenCV. There is no separate OCR service. Up to 100 boxes can be read per request. The model can misread cursive, punctuation, names and numbers even on correctly segmented pages. The decoder compares possible character sequences using English frequencies from pyspellchecker. It also checks longer words against the current page and the English dictionary. Spelling suggestions can change a word incorrectly. The **Raw OCR** field shows the model output before English correction. Review flags indicate low model scores, altered readings or boxes near the side edges. They can miss errors. Crop the page if a border, another column or a strong perspective angle affects the result.
 
 The report and benchmark describe the **Classic** method, which remains the default on bundled samples. Auto and transcription are additional features. The reported F1 values do not measure their accuracy.
 
@@ -95,6 +97,7 @@ python -m scripts.benchmark
 | [inklab/pipeline.py](inklab/pipeline.py) | Settings, filters, skew, segmentation, features |
 | [inklab/adaptive.py](inklab/adaptive.py) | Image-based parameter selection, ruling and margin detection, row grouping |
 | [inklab/transcribe.py](inklab/transcribe.py) | Optional English line recognition and review flags |
+| [inklab/english.py](inklab/english.py) | English decoding and spelling suggestions |
 | [inklab/metrics.py](inklab/metrics.py) | Quality, overlap and stroke scores |
 | [inklab/data.py](inklab/data.py) | Reference alignment and annotations |
 | [scripts/benchmark.py](scripts/benchmark.py) | Fifteen experimental configurations |

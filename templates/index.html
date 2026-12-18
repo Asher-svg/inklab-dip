@@ -49,6 +49,18 @@
           <button id="read" class="primary" disabled>Read handwriting</button>
         </div>
         <div id="editor" hidden>
+          <details id="proof" hidden>
+            <summary>Compare with handwriting</summary>
+            <div class="proof-tools">
+              <button id="prev-line" class="outline" aria-label="Previous line">←</button>
+              <select id="line-select" aria-label="Choose a line"></select>
+              <button id="next-line" class="outline" aria-label="Next line">→</button>
+              <small id="edge-note" hidden>Writing reaches the edge. Check for missing letters.</small>
+            </div>
+            <div class="proof-image"><canvas role="img" id="line-image"></canvas></div>
+            <small>Raw OCR · <span id="raw-line"></span></small>
+            <label>Edit this line<input type="text" autocomplete="off" spellcheck="false" id="line-edit"></label>
+          </details>
           <textarea id="transcript" rows="8" spellcheck="false" aria-label="Editable transcript" autocomplete="off"></textarea>
           <div class="text-actions">
             <button class="outline" id="copy">Copy text</button>
@@ -114,7 +126,7 @@
   <h3>1. Choose a page</h3><p>Start with a sample or open a photo or PDF. Only the selected page is analyzed. {% if hosted %}The complete upload goes to the server for each analysis. Use anonymized files only. Previews are compressed. PNG export uses the full processed resolution.{% else %}Uploads stay in memory on your local server.{% endif %}</p>
   <h3>2. Inspect the pipeline</h3><p>Pick a stage to see it beside the input. The binary preview shows the threshold result after rotation. In a mask, white indicates ink. Each blue box marks a candidate line, which may include printed text.</p>
   <h3>3. Detect handwriting</h3><p>Uploads start in Auto. InkLab measures the page and looks for notebook rules and dark margins. Change any setting to tune the rows manually. Choose Auto to recalculate. Use a single column and crop out objects or large borders.</p>
-  <p>Choose Read handwriting to turn the current boxes into English text. Check the spelling, names and punctuation. Edit before copying, saving a TXT file or choosing Save as PDF in the print dialog. Save edits before opening another file or leaving the page.</p>
+  <p>Choose Read handwriting to turn the current boxes into English text. The English dictionary can suggest a different word. Open Compare with handwriting to check each crop and raw reading. Edit a line to update the full draft. The comparison stays available while you keep the same boxes and line count. Edit before copying, saving a TXT file or choosing Save as PDF in the print dialog. Save edits before opening another file or leaving the page.</p>
   <h3>4. Try an experiment</h3><p>In Classic mode on a shadowed sample, turn off lighting correction. Compare global and local thresholds. Then try closing widths of 19 and 45 and watch how the boxes change. Reset restores the defaults.</p>
   <h3>5. Interpret the numbers</h3><p>F1 balances precision and recall. Line F1 measures box matches, while ink F1 checks individual strokes. A perfect line score can hide stroke loss. The benchmark covers Classic mode only. OCR accuracy is unmeasured. External uploads have no ground truth and receive no accuracy score.</p>
   <p>Export the selected image, bounding boxes or the current run details. The Benchmarks tab contains the full comparison.</p>

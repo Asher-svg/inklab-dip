@@ -18,7 +18,7 @@ Choose **Open file** and select a permitted page. Use the local version for priv
 
 Explain that **Auto** measures contrast and noise to select the filter and threshold settings. It detects long repeated horizontal lines, estimates their spacing and suppresses dense edge marks. The row profile counts ink pixels at each height. Valleys in that profile separate writing lines. Changing a slider switches to **Tune rows**, and choosing **Auto** recalculates the settings.
 
-Select **Read handwriting**, compare the draft with the original and correct one word if needed. Copy the result or choose **Print / PDF** and save as PDF. A pretrained English model reads the cropped rows. It can misread an individual letter even when every line box is correct. The project evaluates the Classic image processing pipeline. Transcription accuracy would need its own ground-truth text and error analysis.
+Select **Read handwriting** and open **Compare with handwriting**. Compare the crop, raw OCR and English draft, then correct one word. Edits update the complete transcript. Show that an edge warning indicates possible missing text. Copy the result or choose **Print / PDF** and save as PDF. A pretrained English model reads the cropped rows. It can misread an individual letter even when every line box is correct. The project evaluates the Classic image processing pipeline. Transcription accuracy would need its own ground-truth text and error analysis.
 
 ## Live code edits
 
